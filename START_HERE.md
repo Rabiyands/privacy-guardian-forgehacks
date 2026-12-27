@@ -109,7 +109,7 @@ batch job, confirm. The launcher does not run at sign-in.
 ## Try a pause in a local form
 
 In a second PowerShell window in the project folder, run
-` .\.venv\Scripts\python.exe scripts/serve_fixture.py` and visit
+`.\.venv\Scripts\python.exe scripts/serve_fixture.py` and visit
 <http://127.0.0.1:8765/fixture.html>. Keep the helper running.
 
 Replace the message with **My OTP is 487213**. This is fictional. Choose Send.

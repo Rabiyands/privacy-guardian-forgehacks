@@ -62,6 +62,4 @@ Python, Node.js and the browser are separately installed tools. The
 engineering harness uses Playwright Core under Apache-2.0. Neither the
 automation runtime nor a browser binary is part of the extension.
 GLiNER was evaluated separately and is excluded from the demo and its
-requirements. Before sharing, check the actual distribution against
-this inventory and confirm permission for the existing code and brand
-assets. No project-level licence is selected for this submission.
+requirements. No project-level licence has been granted for this snapshot.
