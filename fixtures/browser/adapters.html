@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Privacy Guardian controlled chat/prompt adapters</title>
+<link rel="stylesheet" href="/fixture.css"><script src="/editor_text.js" defer></script><script src="/adapters.js" defer></script>
+<style>[data-pg-editor]{display:block;box-sizing:border-box;width:100%;min-height:110px;padding:12px;border:2px solid #526579;white-space:pre-wrap;overflow-wrap:anywhere}section{border:1px solid #888;margin:20px 0;padding:16px}:focus-visible{outline:3px solid #1558bf;outline-offset:3px}</style>
+</head><body><main>
+<h1>Controlled synthetic chat and AI-prompt fixtures</h1>
+<p>Only this exact local page is covered. These are development patterns, not integrations with live services. Text goes only to a transient loopback receiver; no submission history is saved.</p>
+<p>In these composers: <strong>Enter sends; Shift+Enter inserts a newline</strong>. Composing text and repeated Enter do not send. Rich markup, other editors and other routes are unsupported. Form textareas on the original fixture retain their ordinary newline behaviour.</p>
+<p id="fixture-state" role="status" data-count="0">No submissions received in this page.</p>
+<div id="composers"></div>
+<fieldset><legend>Dynamic development scenarios</legend>
+<button id="insert-textarea" type="button">Insert another textarea chat</button>
+<button id="insert-plain" type="button">Insert another plain prompt</button>
+<button id="replace-chat" type="button">Replace chat editor</button>
+<button id="replace-prompt" type="button">Replace prompt editor</button>
+<button id="replace-button" type="button">Replace prompt send button</button>
+<button id="change-route" type="button">Change prompt route token</button>
+<button id="unsupported-prompt" type="button">Insert unsupported rich markup</button>
+<button id="navigate" type="button">Navigate to unsupported SPA route</button>
+</fieldset>
+<p>Route tokens are page state, not observable backend destinations. Privacy Review must report the dynamic destination as unavailable. This fixture's implementation uses loopback receivers only.</p>
+<p><a href="/fixture.html">Original standard forms</a> · Reload this page to restore the initial composers.</p>
+</main></body></html>

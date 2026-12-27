@@ -1,0 +1,38 @@
+# Local environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+node_modules/
+
+# Runtime data and local credentials
+.local/
+.env
+.env.*
+!.env.example
+**/pairing.json
+**/pairing-*.json
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.log
+*.pem
+*.key
+*.pfx
+*.p12
+
+# Local browser data and build output
+**/browser-profile*/
+**/chrome-profile*/
+**/user-data*/
+**/Local State
+**/Cookies
+**/Cookies-journal
+**/History
+**/History-journal
+.vscode/
+dist/

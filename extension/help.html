@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" type="image/png" href="icons/brand-32.png">
+  <title>Privacy Guardian help &amp; demos</title>
+  <script src="ui-theme.js" data-page defer></script>
+  <link rel="stylesheet" href="ui.css">
+<script type="module" src="navigation.mjs"></script>
+  <link rel="stylesheet" href="help.css">
+</head>
+<body class="workspace-page">
+
+  <div class="page">
+    <header class="sidebar"></header>
+    <main id="main" class="help-content" tabindex="-1">
+      <div class="intro">
+        <h1>Help &amp; demos</h1>
+        <p>Choose a task to see instructions. Use fictional details in all demos.</p>
+      </div>
+      <div class="start-help section-card">
+        <h2>Get connected</h2>
+        <p>First time here? Open Setup to copy your extension ID and choose <strong>pairing.json</strong>. Keep that file private.</p>
+        <p>Already paired? Reopen <strong>Start Privacy Guardian.cmd</strong> in the same extracted folder. Leave it running and check the connection in Setup.</p>
+        <a class="button primary" href="onboarding.html">Open Setup →</a>
+        <details>
+          <summary>Install on Windows 11</summary>
+          <ol>
+            <li>Use Chrome and 64-bit Python 3.12 with the Python launcher. Extract Privacy Guardian into a short folder you can write to.</li>
+            <li>Double-click <strong>Start Privacy Guardian.cmd</strong>. Review the initial download notice. If you agree, press Y and Enter.</li>
+            <li>If the extension isn’t installed, open <code>chrome://extensions</code>. Turn on Developer mode, choose <strong>Load unpacked</strong> and select the extension folder shown in the launcher.</li>
+            <li>Choose <strong>Copy ID</strong> in Setup. Paste it into the launcher when asked, press Enter and keep the window open.</li>
+            <li>In Setup, choose the displayed <code>.local\pairing.json</code>. Check the helper connection, turn on protection and run the protection check.</li>
+          </ol>
+          <p>Ctrl+C stops the helper. The local demo server starts separately.</p>
+        </details>
+      </div>
+      <div class="stack">
+      <details class="help-section section-card" id="review-heading">
+        <summary>Review and make a change</summary>
+        <ol>
+          <li>Focus a supported draft and open the shield badge for a check. Selected Send attempts also open Privacy Review when a warning is needed.</li>
+          <li>Open the risk badge to see why a detail was flagged and which checks are off. Red means high risk. Yellow means take a closer look. Green means no issues were spotted. Checks can miss private details.</li>
+          <li>Check the suggested edit. Choose <strong>Hide</strong> to replace a detail with dots. For labels or removal, open <strong>Other options</strong>. If there are several details, choose a line or preview the group.</li>
+          <li>Check your edited draft. <strong>Undo</strong> restores the last change while the review is open.</li>
+        </ol>
+        <p>If you see <strong>Copy edited draft</strong>, paste the copy into the editor and check it again. Unselected details stay in the draft.</p>
+        <p>Choose <strong>Back to editing</strong> or press Escape to close. To send the original, open <strong>Other options</strong> if shown. High risk and failed checks require confirmation. Manual checks cannot send.</p>
+        <p>Under More, Website check shows local destination indicators; Check again runs a fresh check. Neither sends anything. The gear opens Settings separately.</p>
+      </details>
+
+      <details class="help-section section-card" id="workspace-heading">
+        <summary>Use Private Composer, recovery and files</summary>
+        <details class="help-disclosure"><summary>Choose or test a rule</summary>
+        <p><a href="rules.html">Protection rules</a> suggest treatments by purpose and destination labels you choose. Use generic labels. The browser profile stores them locally. Test an unsaved proposal with fictional text in the <a href="rules.html#test">Test rules</a>. Stronger suggestions win. Website pauses and detection settings stay unchanged.</p>
+        </details>
+        <details class="help-disclosure"><summary>Inspect or share a file</summary>
+        <p>Use <a href="inspect.html">Inspect file</a> before attaching a file on a site. Inspect UTF-8 TXT or CSV, selected Office and PDF text or image metadata. Read the coverage notes and transfer reviewed text to Composer. Images have no OCR. The file stays unchanged and attachment uploads are outside Send protection.</p>
+        <p><a href="share.html">Share securely</a> creates an encrypted age file for one recipient. Have them create a Windows receiving key. Independently verify the full public address and identity before selecting fields and approving the download. No automatic sending. Anyone with the address can create a file. Check the source separately. Losing or deleting the profile, database or key may prevent opening files. Deletion cannot recall existing copies.</p>
+        </details>
+        <details class="help-disclosure"><summary>Review and copy a draft</summary>
+        <p>Open <a href="composer.html">Private Composer</a> before entering text on a website. Try a fictional ticket. Engineering and External AI suggest different edits without changing website rules. Check each choice, preview, then apply and recheck. Review the full output before approving a copy. Clipboard history may keep copies.</p>
+        <p>Repeated values can share a numbered label. After manual edits or pasting the text again, labels can look like references. Compare what remains with the original. Limited checks require you to review names, organisations and places yourself and acknowledge that gap before copying. Identity and passport checks start off. Opt into selected formats in <a href="preferences.html#sensitive">Settings</a> and recheck.</p>
+        </details>
+        <details class="help-disclosure">
+          <summary>Save or recover selected labels on Windows</summary>
+          <p>Saving is optional. After applying labels, choose the specific mappings to encrypt. Copy the updated output with its random draft codes. Without those codes the saved labels cannot be matched. Codes can link copies of the text.</p>
+          <p>Paste the coded text into Composer, open saved labels and preview matches. Approve each occurrence to see a private restored view. Your clipboard, website and draft stay unchanged. The view locks after two minutes of inactivity or when you leave the tab. Choose <strong>Forget…</strong> to delete the selected set.</p>
+          <p>The paired helper uses Windows current-user DPAPI. Other apps running as that user may recover the values. Losing the device, profile or database can prevent recovery. No plaintext fallback is available.</p>
+        </details>
+      </details>
+      <details class="help-section section-card" id="activity-heading">
+        <summary>Understand Activity and Reports</summary>
+        <p>To start counting reviews, turn on <a href="preferences.html#summary-preference">Save activity</a> in Settings and save your preferences.</p>
+        <p><a href="activity.html#insights">Insights</a> ranks final categories by how many reviews continued with them, then by review count. Repeated values increase occurrences within a single decision. Suggestions come from these totals and never apply automatically.</p>
+        <p><a href="reports.html">Reports</a> compares two periods with the same weekday mix. Include today to cut off the earlier period at the same local time. A dash indicates a day with no retained records. Zero indicates recorded choices outside your filters. Small counts can reveal patterns, so check the preview before downloading.</p>
+        <p><a href="activity.html">Activity</a> shows up to 5,000 retained final website review choices by local calendar day. A recheck replaces earlier findings. Counts exclude manual checks, Composer, automatic passes and failed scans. Offline decisions are not queued.</p>
+        <p>Continued once means the website received a handoff. Delivery is unknown. Select a category to try a fictional check. The aggregate CSV excludes draft text, identifiers and saved mappings. Turning summaries off stops collection. <a href="preferences.html#summaries">Clear stored summaries</a> removes counts while retaining recovery sets and previously exported files.</p>
+      </details>
+      <details class="help-section section-card" id="demo-heading">
+        <summary>Try it with fictional text</summary>
+        <p>These links need the project's local demo server running on this computer. The launcher does not start this server.</p>
+        <details class="help-disclosure">
+          <summary>Start the local demos</summary>
+          <p>From the project folder, run this in a terminal and leave it open:</p>
+          <p><code>.\.venv\Scripts\python.exe scripts/serve_fixture.py</code></p>
+          <p>For Hybrid checks, keep the paired helper running in a separate terminal: <code>.\.venv\Scripts\python.exe -m helper</code>. Without it, structured fallback checks have limited coverage. Complete <a href="onboarding.html">Setup</a> first.</p>
+        </details>
+        <ul class="help-demos">
+          <li><a class="button primary" href="http://127.0.0.1:8765/fixture.html" target="_blank" rel="noopener">Open form demo</a><span>Choose “Emoji + credential”, then Send to try a paused review.</span></li>
+          <li><a href="http://127.0.0.1:8765/adapters.html" target="_blank" rel="noopener">Open chat &amp; prompt demos</a><span>Try <code>alex@example.com and 012-3456789</code>. Enter sends; Shift+Enter adds a line.</span></li>
+          <li><a href="http://127.0.0.1:8765/writing.html" target="_blank" rel="noopener">Open ordinary writing demo</a><span>Allow this site in the toolbar, focus the draft and open its badge. Try <code>api_key=DemoToken1234</code>.</span></li>
+        </ul>
+      </details>
+
+      <details class="help-section section-card" id="answers-heading">
+        <summary>Coverage and common questions</summary>
+        <details class="help-disclosure">
+          <summary>Use the badge on a website</summary>
+          <p>Open the toolbar popup on an HTTP/HTTPS page and choose Allow this site. Broader access is under Website access &amp; coverage. Reopen the popup after Chrome's permission prompt if it closes. Global protection must also be on.</p>
+          <p>Focus a supported draft. After about 800 ms without typing, a local check updates the badge without opening Review or sending anything. A count means the current check found items; an exclamation mark signals limited coverage or a failed check. Hover for status or open the badge for an immediate check. Edits make previous findings outdated.</p>
+          <p>Drag the badge to move it. With it focused, Shift + arrow keys move it and Shift + Home resets it. Reset badge position is also available in Privacy Review.</p>
+        </details>
+        <details class="help-disclosure">
+          <summary>What this build covers</summary>
+          <p>Checks cover selected text inputs, textareas and readable contenteditable drafts on opt-in, top-level HTTP/HTTPS pages. The model focuses on English with some Malay support phrases. Selected single-editor standard forms support automatic Submit review. Custom chat and email controls may require manual checks. Check the toolbar for manual and automatic coverage.</p>
+          <p>For example, a dotted number directly labelled as a software version or the exact Bearer example <code>YOUR_TOKEN_HERE</code> may be skipped. Review the original and edited text yourself, especially with mixed languages and unusual formatting.</p>
+          <p>Password fields, file inputs, frames, shadow editors, canvas, attachments, images and PDFs are excluded. Direct script/network sends, unknown shortcuts and custom rich-editor replay are not intercepted.</p>
+          <p>Gmail and ChatGPT coverage depends on the current editor and Send controls. Rich drafts may remain read-only. Current live workflows remain unverified. Only the controlled demos have been tested with the full review actions.</p>
+          <p>Website check shows observable origin, HTTPS and available form destinations. These indicators cannot verify a recipient or website trustworthiness.</p>
+        </details>
+        <details class="help-disclosure">
+          <summary>Understand your protection mode</summary>
+          <dl class="help-modes">
+            <dt>Hybrid</dt><dd>Structured checks and the local English contextual model actually completed.</dd>
+            <dt>Structured-only</dt><dd>Helper structured checks completed; contextual checks are disabled or unavailable.</dd>
+            <dt>JavaScript fallback</dt><dd>The extension completed structured checks while the helper was unavailable. Contextual entities were not checked.</dd>
+            <dt>Scan failed</dt><dd>Risk unknown. Retry, return to editing or explicitly approve one send without a completed scan. Failure is never a clean result.</dd>
+          </dl>
+          <p>Detection can miss or mislabel information. Names and places are candidates, not automatically private. Risk levels are provisional, not probabilities or guarantees. A missing name is not proof that no name was present.</p>
+        </details>
+        <details class="help-disclosure">
+          <summary>A check, demo or copy is not working</summary>
+          <ul>
+            <li><strong>Demo will not open:</strong> start the local demo server above. It must keep running on port 8765.</li>
+            <li><strong>No badge:</strong> check protection and site access in the toolbar, then focus a supported editor. See coverage above.</li>
+            <li><strong>Helper unavailable:</strong> keep your text, start the paired helper and run a new check. Structured fallback does not check contextual entities.</li>
+            <li><strong>Model timeout:</strong> stop the helper with Ctrl+C and restart it. Recovery is not automatic. Run a new check.</li>
+            <li><strong>Copy unavailable:</strong> copy the selected replacement manually, paste it into your draft and check again. For an empty replacement, return to the editor and clear the intended text yourself.</li>
+          </ul>
+          <p>Pending or failed checks are not clean results. Use Try again or return to editing. Support details are under Page integration diagnostics in the toolbar.</p>
+        </details>
+        <details class="help-disclosure">
+          <summary>How your text and settings are handled</summary>
+          <p>Drafts are transient. Only explicitly saved recovery mappings persist as encrypted records. The in-page review masks recognised spans by default. Undetected surrounding text can still be visible. Composer shows exact text.</p>
+          <p>Saved settings, confidential terms and temporary mute hostnames are local configuration. Save activity start off and exclude the draft. They include time, scan duration and a keyed domain hash that can link decisions. Settings changes can invalidate a review without sending or losing text.</p>
+          <p>The in-page panel is isolated from page styles, not a secure browser-owned surface. The website can observe its own draft and influence layout. Avoid entering real secrets in demonstrations.</p>
+        </details>
+      </details>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

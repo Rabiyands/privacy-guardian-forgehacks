@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Protection rules · Privacy Guardian</title><link rel="icon" href="icons/brand-32.png">
+<script src="ui-theme.js" data-page defer></script><link rel="stylesheet" href="ui.css">
+<script type="module" src="navigation.mjs"></script><link rel="stylesheet" href="workspace.css">
+<script type="module" src="rules.mjs"></script></head>
+<body class="workspace-page"><div class="page">
+<header class="sidebar"></header>
+<main>
+<div class="spread"><p class="eyebrow">Private Composer</p>
+<nav class="switch" aria-label="Rule tools"><a id="manager-link" href="#manager">Manage rules</a><a id="test-link" href="#test">Test rules</a></nav></div>
+<div id="manager">
+<div class="intro">
+<h1>Protection rules</h1>
+<p>Tell Composer how to edit sensitive details. For example, mask email addresses when sharing with Support. You approve the edits.</p></div>
+<div class="columns rule-layout">
+<section class="section-card" id="editor">
+<div class="spread"><h2 id="editor-title">New rule</h2><button id="new">Start over</button></div>
+<form id="rule" autocomplete="off">
+<label for="rule-name">Rule name</label><input id="rule-name" maxlength="40" placeholder="Vendor handoff" required>
+<div class="pair">
+<label>Purpose<input list="purposes" id="rule-purpose" placeholder="Any purpose" maxlength="40"></label>
+<label>Destination<input list="destinations" id="rule-destination" placeholder="Any destination" maxlength="40"></label>
+</div>
+<datalist id="purposes"></datalist><datalist id="destinations"></datalist>
+<p class="hint">Use short labels, like “Support” or “Vendor”. Leave blank for any purpose or destination. Avoid real names and addresses.</p>
+<h3>What should Composer suggest?</h3>
+<p class="hint">Choose a detail, then mask it, remove it or replace it with a label like [EMAIL_1].</p><div id="treatments"></div>
+<button type="button" id="add">+ Add category</button>
+<label class="check"><input type="checkbox" id="enabled"> Enable after saving</label>
+<p id="feedback" role="status" tabindex="-1"></p>
+<div class="actions"><button class="primary" id="save" disabled>Save rule</button><a class="button" href="#test">Test before saving</a></div>
+</form>
+</section>
+<div class="flow"><section class="section-card">
+<div class="spread"><h2>Saved rules</h2><span class="step-label" id="active-count"></span></div>
+<div id="saved"></div>
+<div class="actions"><button id="defaults" disabled>Use defaults only</button><button id="undo" disabled>Undo last change</button></div>
+<div id="confirm" hidden><p></p><div class="actions"><button class="danger" id="confirm-change">Confirm</button><button id="cancel">Cancel</button></div></div>
+<p class="hint">Use defaults only turns off every saved rule. You can undo your last change until this tab reloads.</p>
+</section>
+<section class="section-card guide"><h2>When rules overlap</h2>
+<p>Every matching rule applies. The most protective suggestion wins, including Composer’s default.</p>
+<ol class="priority"><li>Remove</li><li>Mask</li><li>Use label</li></ol>
+<p class="hint">Credentials start at Remove. New purposes use External AI defaults. Disabled categories stay off. Rules never weaken website pauses or change detection.</p>
+<a href="composer.html">Open Private Composer →</a></section>
+</div></div></div>
+<section id="testing" hidden>
+<div class="intro"><h1>Test rules</h1>
+<p>Compare your proposed edits with the current suggestions. Use fictional text. Testing doesn’t save, copy or send it.</p></div>
+<div class="columns">
+<section class="section-card">
+<div class="spread"><h2>Sample text</h2><label>Example <select id="examples" aria-label="Fictional example">
+<option value="ticket">Support ticket</option><option value="mixed">Mixed language</option><option value="clean">Routine update</option></select></label></div>
+<textarea id="sample" rows="6" spellcheck="false" autocomplete="off" aria-label="Editable fictional text"></textarea>
+<div class="pair"><label>Test purpose<input list="purposes" id="test-purpose" maxlength="40" autocomplete="off"></label>
+<label>Test destination<input list="destinations" id="test-destination" maxlength="40" placeholder="Unspecified" autocomplete="off"></label></div>
+<div class="actions"><button class="primary" id="run">Compare suggestions</button><button id="clear-sample">Clear</button></div>
+</section>
+<section class="section-card guide"><h2>Rule to try</h2><p id="proposed-name"></p><p id="proposed-scope" class="hint"></p>
+<ul id="proposed-actions"></ul><label>Try this rule <select id="simulate"><option value="on">Enabled</option><option value="off">Disabled</option></select></label>
+<p class="hint">The strongest treatment wins. Purpose and destination affect suggestions only. Website checks stay the same.</p>
+<a href="#manager">Back to rule editor →</a></section>
+</div>
+<p class="notice" id="test-status" role="status" tabindex="-1"></p><a href="onboarding.html" class="setup-help" target="_blank" rel="noopener">Open Setup to check protection →</a>
+<div id="comparison" hidden>
+<section class="section-card"><h2 id="differences"></h2><div id="evidence"></div></section>
+<div class="columns outputs">
+<section class="section-card"><h2>With saved rules</h2><pre id="before"></pre></section>
+<section class="section-card"><h2>With this proposal</h2><pre id="after"></pre></section>
+</div><p class="hint">Previews apply the suggested choices to this sample only. Review surrounding text yourself. These previews have not been rescanned.</p></div>
+</section></main></div></body></html>

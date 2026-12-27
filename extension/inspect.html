@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inspect file · Privacy Guardian</title><link rel="icon" href="icons/brand-32.png">
+<script src="ui-theme.js" data-page defer></script><link rel="stylesheet" href="ui.css">
+<script type="module" src="navigation.mjs"></script><link rel="stylesheet" href="workspace.css">
+<script type="module" src="inspect.mjs"></script></head>
+<body class="workspace-page"><div class="page">
+<header class="sidebar"></header>
+<main><div class="intro"><p class="eyebrow">Before you attach</p>
+<h1>Inspect file</h1><p>Check one file on this device. Nothing is uploaded or changed. You still control what you attach on a website.</p></div>
+<div class="columns">
+<section class="section-card"><h2>Choose a file to check</h2>
+<label for="file">TXT, CSV, DOCX, XLSX, PPTX, PDF, JPG or PNG</label>
+<input id="file" type="file" autocomplete="off" accept=".txt,.csv,.docx,.xlsx,.pptx,.pdf,.jpg,.jpeg,.png">
+<p class="hint">Choose a file up to 4 MiB that you have permission to inspect. The limit is 10,000 characters of text and 3,000 of file details.</p>
+<div class="actions"><button class="primary" id="inspect" disabled>Inspect locally</button><button id="cancel">Clear</button></div></section>
+<section class="section-card guide"><h2>What can be read?</h2>
+<p id="limits">Use UTF-8 for text files. Office, PDF and image files need the helper. For images, only stored details like author or camera information can be checked.</p>
+<p class="hint">Scans and hidden content may be missed. No image recognition, malware checks, filenames, embedded files or complete metadata review. Links, formulas and macros don’t run.</p></section>
+</div>
+<p id="state" class="notice" role="status">Choose a file to begin.</p><a class="setup-help" href="onboarding.html" target="_blank" rel="noopener">Check protection in Setup →</a>
+<section class="section-card" id="results" hidden><h2 id="scope"></h2><ul id="notes"></ul>
+<div id="parts"></div></section>
+<section class="section-card" id="transfer" hidden><h2>Next, review the text in Private Composer</h2>
+<p>Only the selected text goes to a new extension tab for a fresh check. Formatting may change. Uploading the original would still expose its contents and metadata.</p>
+<label for="source">Text to review</label><select id="source"></select>
+<label class="check"><input id="confirm" type="checkbox"> I reviewed this text and understand the coverage limits.</label>
+<button class="primary" id="open" disabled>Open text in Composer</button><p role="status" id="handoff"></p>
+</section></main></div></body></html>

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Share securely · Privacy Guardian</title><link rel="icon" href="icons/brand-32.png">
+<script src="ui-theme.js" data-page defer></script><link rel="stylesheet" href="ui.css">
+<script type="module" src="navigation.mjs"></script><link rel="stylesheet" href="workspace.css">
+<script type="module" src="share.mjs"></script></head>
+<body class="workspace-page"><div class="page">
+<header class="sidebar"></header>
+<main id="sharing"><div class="intro"><p class="eyebrow">One recipient</p><h1>Share securely</h1>
+<p>Create or open an encrypted file on this device with the Windows helper. You decide how to send it.</p></div>
+<div class="spread"><div class="segments" role="group" aria-label="Sharing mode">
+<button id="send-mode" aria-pressed="true">Create a file</button><button id="receive-mode" aria-pressed="false">Receive a file</button></div>
+<button id="clear">Clear session</button></div>
+<p class="hint">Switching modes or two minutes of inactivity clears entered and opened fields. The recipient key stays until you delete it.</p>
+<p role="status" class="notice" id="state"></p><a class="setup-help" href="onboarding.html" target="_blank" rel="noopener">Check your helper in Setup →</a>
+<div id="send" class="columns">
+<section class="section-card">
+<h2>1 · Choose what to include</h2>
+<p>Enter only details you have permission to share. Tick each field to include it. Nothing is imported automatically.</p>
+<div id="fields"></div>
+<button id="add">Add field</button>
+<p class="hint">Up to 12 unique labels and 8 KiB including formatting. Use letters A–Z, numbers, spaces, dots, underscores or hyphens in labels. Single-line values only.</p>
+</section>
+<div class="flow">
+<section class="section-card companion">
+<h2>2 · Verify the recipient</h2>
+<p>Ask the recipient to open <b>Receive a file</b> and create their public address. Compare the entire address with them in person or over a separate trusted call. A valid address alone proves no identity.</p>
+<label for="recipient">Recipient’s public age address</label>
+<textarea id="recipient" rows="2" maxlength="80" placeholder="age1…" autocomplete="off" spellcheck="false" autocapitalize="off"></textarea>
+<label for="ending">Last 8 characters confirmed by the recipient</label>
+<input id="ending" autocomplete="off" spellcheck="false" maxlength="8" autocapitalize="off">
+<label class="check"><input id="verified" type="checkbox">I verified the recipient’s identity and full address independently.</label>
+<button id="review" class="primary">Preview selected fields</button>
+<p role="status" id="issue"></p></section>
+<section class="section-card" id="preview" hidden>
+<h2>3 · Review before downloading</h2>
+<p class="hint">Encrypt for this address</p><code id="target"></code>
+<dl class="values" id="chosen"></dl>
+<label class="check"><input id="approved" type="checkbox">These are the only fields needed. I understand the file cannot be recalled.</label>
+<div class="actions"><button id="download" class="primary" disabled>Download encrypted .age</button><button id="cancel">Cancel</button></div>
+<p id="export-status" role="status"></p>
+</section></div></div>
+<div id="receive" class="columns" hidden>
+<div class="flow"><section class="section-card">
+<h2>1 · Get your receiving address</h2>
+<p>Create a key on this Windows account. Give only the public address to the sender. Compare it independently before they export.</p>
+<div id="key-status" role="status"></div>
+<div class="actions"><button id="setup" class="primary" disabled>Create recipient key</button><button id="refresh">Refresh</button></div>
+<div id="public" hidden><p class="hint">Public age address · select to copy</p><code id="address" tabindex="0"></code></div>
+<p class="hint">The private key stays in the helper database under Windows account protection. Other software running as you may access it. Losing this browser profile, Windows account or database can permanently block access. No key backup or reset.</p>
+<details id="danger" hidden><summary>Delete recipient key</summary>
+<label class="check"><input id="lose" type="checkbox">I accept permanent loss of access to files for this address.</label>
+<button id="delete" disabled>Delete key on this device</button>
+<p class="hint">This cannot recall exports, remove copies or guarantee secure erasure. Ask senders to stop using this address.</p></details>
+</section></div>
+<section class="section-card">
+<h2>2 · Open an encrypted file</h2>
+<p>Choose a binary .age field file from Privacy Guardian, up to 24 KiB. Other payloads and password-protected files are unsupported.</p>
+<p class="notice" data-tone="warning">Anyone with your public address can create a file. Encryption does not authenticate the sender. Verify the source before relying on these values.</p>
+<label for="file">Encrypted file</label><input id="file" type="file" accept=".age" autocomplete="off" disabled>
+<div class="actions"><button id="open" class="primary" disabled>Open for viewing</button><button id="close">Clear file</button></div>
+<p id="view-status" role="status"></p>
+<div id="view" hidden><h3>Decrypted fields</h3><dl class="values" id="opened"></dl>
+<p class="hint">Leaving this tab clears the view. No values are automatically copied, saved or restored.</p></div>
+</section></div>
+</main></div></body></html>

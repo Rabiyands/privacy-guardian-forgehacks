@@ -1,0 +1,164 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><link rel="icon" type="image/png" href="icons/brand-32.png"><title>Privacy Guardian settings</title><script src="ui-theme.js" data-page defer></script><link rel="stylesheet" href="ui.css">
+<script type="module" src="navigation.mjs"></script><link rel="stylesheet" href="preferences.css"><script type="module" src="preferences.mjs"></script></head>
+<body class="workspace-page"><div class="page"><header class="sidebar"></header><main id="main" tabindex="-1">
+<div class="intro">
+  <h1>Settings</h1>
+
+</div>
+<section class="section-card protection-state" aria-labelledby="protection-title">
+  <svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3.5 5v6q0 7 8.5 11 8.5-4 8.5-11V5z"/><path id="status-mark" d="M12 7v5m0 4v.1"/></svg>
+  <div role="status"><h2 id="protection-title">Checking protection…</h2><p id="protection-detail"></p></div>
+  <a class="button primary" id="setup-action" href="onboarding.html">Open setup →</a>
+</section>
+<div class="configuration-state">
+  <div class="status-row">
+    <p id="configuration-status" role="status">Loading saved settings…</p>
+    <label class="jump">Jump to
+      <select id="jump" aria-label="Jump to settings section">
+        <option value="">Choose a section</option>
+        <option value="sensitive">What gets checked</option>
+        <option value="everyday">When to pause</option>
+        <option value="summary-preference">Save activity</option>
+        <option value="terms">Confidential terms</option>
+        <option value="temporary-mutes">Temporary mutes</option>
+        <option value="summaries">Review summary</option>
+        <option value="advanced">Advanced</option>
+      </select>
+    </label>
+    <button type="button" id="reload">Reload settings</button>
+  </div>
+  <p id="save-state" role="status"></p>
+  <div id="reload-confirmation" class="notice" data-tone="warning" hidden>
+    <p>Discard all the edits on this page and reload saved settings?</p>
+    <div class="actions"><button id="confirm-reload">Discard edits & reload</button><button id="cancel-reload">Keep editing</button></div>
+  </div>
+</div>
+<div class="settings-grid">
+<form id="settings-form">
+  <div class="preference-panes">
+    <section id="sensitive" class="section-card" aria-labelledby="checks-title">
+      <div class="status-row">
+        <h2 id="checks-title">What gets checked</h2>
+        <span class="badge" id="check-count"></span>
+      </div>
+      <p id="unchecked" class="hint" role="status"></p>
+      <fieldset>
+        <legend>Contact details and other formats</legend>
+        <div id="categories" class="categories"></div>
+      </fieldset>
+      <details class="setting-explanation">
+        <summary>Which ID and passport numbers can it find?</summary>
+        <p>Both checks start off. They match selected formats only and can’t verify a person’s identity.</p>
+        <p class="hint">Identity checks include the fictional PG example, labelled US SSN-like numbers and 12 digits in compact or 6-2-4 form directly after Kad Pengenalan or MyKad. The first six digits must resemble a date. Passport checks include the PG demo and selected labelled letter-and-digit or nine-digit forms. General Malaysian NRIC and full address detection are unavailable.</p>
+      </details>
+    </section>
+    <div class="settings-side">
+      <aside class="sample-card" aria-labelledby="sample-title">
+        <p class="sample-label">Live example · Fictional draft</p>
+        <h2 id="sample-title">What would get hidden?</h2>
+        <div id="sample-draft" aria-live="polite">Loading example…</div>
+        <button type="button" id="sample-mask" disabled>Hide details</button>
+        <p id="sample-hint">This example stays on your device.</p>
+      </aside>
+      <div class="section-card other-choices">
+      <fieldset id="context-options">
+        <legend>Names and places</legend>
+        <p id="context-note" class="notice" data-tone="warning" hidden></p>
+        <label class="check"><input type="checkbox" id="ner-enabled" aria-describedby="ner-help">Names and places in English<span aria-hidden="true"></span></label>
+        <p id="ner-help" class="hint">The helper can spot “Mira” and “London” in a draft.</p>
+        <details class="setting-explanation">
+          <summary>Choose name and place checks</summary>
+          <div id="context-categories" class="categories"></div>
+        </details>
+      </fieldset>
+    <section id="everyday">
+      <details class="setting-explanation" id="threshold-options">
+        <summary id="threshold-label">When to pause</summary>
+        <p class="hint">By default, high scores and some situations like sharing another person’s contact details can pause sending.</p>
+        <label for="threshold">Pause at this score or higher</label>
+        <div class="actions"><input id="threshold" type="number" min="1" max="100" required aria-describedby="threshold-help"><button id="default-score" type="button">Use default (40)</button></div>
+        <p id="threshold-help" class="hint">Use 1–100. Lower scores pause more often. Only 40 includes the extra checks for linked names and contacts. All other values use the score alone.</p>
+      </details>
+    </section>
+      </div>
+      <p class="coverage-note">Checks run on this device and can miss details. Read your draft before sending.</p>
+    </div>
+  </div>
+  <div class="section-card recording">
+    <section id="summary-preference">
+      <h2>Save activity</h2>
+      <label class="check"><input type="checkbox" id="events-enabled" aria-describedby="events-help">Keep counts of my review decisions on this device</label>
+      <p id="events-help" class="hint">Off by default. This powers Activity and Reports. Your messages and the details found in them are excluded.</p>
+      <details class="setting-explanation"><summary>What gets saved?</summary>
+        <p>One final Cancel or Continue decision per review, time, risk level, category counts, scan duration and a coded site identifier (a keyed domain hash). This doesn’t guarantee anonymity. No replacements, full URLs or credentials. Offline events aren’t queued.</p>
+      </details>
+    </section>
+  </div>
+  <div class="save-bar section-card">
+    <div class="actions"><button id="save-settings" class="primary" type="submit">Save preferences</button><span id="preferences-state" class="hint"></span></div>
+    <p role="status" class="save-feedback" hidden></p>
+  </div>
+</form>
+<h2 class="more">More settings</h2>
+<details class="section-card extra" id="terms">
+<summary>Confidential terms</summary>
+<p>Flag a word or phrase, like “Project Juniper”. Turn on Confidential terms above to check for it. Terms are saved on this device in the helper and the extension.</p>
+<form id="rule-form">
+<h3 id="rule-heading">Add rule</h3>
+<label for="rule-label">Name for this term</label>
+<input class="wide-input" id="rule-label" maxlength="64" required placeholder="For example: Fictional project name">
+<div class="split">
+<div>
+<label for="rule-type">How to match</label>
+<select id="rule-type" aria-describedby="rule-help"><option value="literal">Exact text · case sensitive</option><option value="keyword">Word or phrase · ignore ASCII case</option><option value="regex" id="regex-option" hidden>Restricted pattern · Advanced</option></select></div>
+<div>
+<label for="rule-pattern">Confidential term or phrase</label>
+<input class="wide-input" id="rule-pattern" required autocomplete="off" spellcheck="false" aria-describedby="rule-help"></div></div>
+<p id="rule-help" class="hint">Exact text matches substrings. Word or phrase uses word boundaries and ignores ASCII letter case. Use 2–128 code points; labels need 1–64. Up to 32 saved rules. <a href="#advanced">Restricted patterns are in Advanced</a>.</p>
+<label class="check">
+<input id="rule-enabled" type="checkbox" checked><span>Enable this term</span></label>
+<div class="actions">
+<button class="primary" type="submit" id="save-rule">Save rule</button>
+<button type="button" id="cancel-rule-edit">Cancel rule edit</button></div></form>
+<h3>Saved terms & rules</h3>
+<ul id="rules" class="item-list"></ul>
+<p id="rules-empty" class="hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 13 3-8h12l3 8v6H3zM3 13h5l2 3h4l2-3h5"/></svg>No saved terms or rules. <a href="#rule-label">Add rule</a></p>
+</details>
+
+<details class="section-card extra" id="temporary-mutes">
+<summary>Temporary mutes</summary>
+<p>Pause all checks on one site, like mail.example.test. This includes every port and protocol on that exact host. The site name is saved locally in readable form.</p>
+<form id="mute-form">
+<div class="split">
+<div>
+<label for="mute-domain">Site name</label>
+<input id="mute-domain" class="wide-input" value="127.0.0.1" required autocomplete="off" aria-describedby="mute-help"></div>
+<div>
+<label for="mute-seconds">Pause for (seconds)</label>
+<input id="mute-seconds" aria-describedby="mute-help" type="number" min="1" max="86400" value="3600" required></div></div>
+<p class="hint" id="mute-help">Leave out https://, ports and wildcards. 3,600 seconds is one hour. The maximum is 24 hours. Expiry restores protection even with the helper stopped. Offline Unmute resumes this browser session only; save it again after reconnecting.</p>
+<button class="primary" type="submit" id="save-mute">Save temporary mute</button></form>
+<ul id="mutes" class="item-list"></ul>
+<p id="mutes-empty" class="hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 13 3-8h12l3 8v6H3zM3 13h5l2 3h4l2-3h5"/></svg>No saved mutes. <a href="#mute-domain">Temporary mutes</a></p>
+</details>
+
+<details class="section-card extra" id="summaries">
+<summary>Local review summary</summary>
+<p>Count final decisions on website reviews. These counts exclude automatic passes, repeated checks and delivery status.</p>
+<div class="actions">
+<button type="button" id="refresh-summary">Refresh summary</button>
+<button type="button" id="clear-summary">Clear stored summaries</button></div>
+<p id="summary-status" class="notice" role="status" aria-live="polite">Summary not requested.</p>
+<p class="hint">Clearing counts keeps preferences, confidential terms and mutes. At most 5000 entries; the summary is not cached.</p>
+</details>
+
+<details class="section-card extra" id="advanced"><summary>Advanced</summary>
+<h2>Restricted Regex rules</h2>
+<p>For users familiar with pattern syntax. These patterns have strict shared limits; they are not full JavaScript or Python Regex.</p>
+<button id="show-regex" type="button">Add a restricted Regex rule</button>
+<p>Case-sensitive bounded concatenation of literals, \d, [A-Z], [a-z], [0-9], [A-Za-z] or [A-Za-z0-9], with {n} or {m,n} (1–32). No groups, alternation, wildcard, lookarounds, unbounded repeat or backreferences. Maximum 128 pattern code points, 32 atoms, 128 matched code points and 32 rules. A shared work limit may stop a scan; it never produces a clean result.</p>
+<h2>Local storage & risk estimates</h2>
+<p>SQLite in the paired helper is authoritative. A validated last-saved extension cache supports helper-offline protection. Scanned text, replacement text and findings are never saved in that cache. Confidential rules may themselves contain sensitive content.</p>
+<p>High-risk acknowledgement begins at 70. Risk weights, confidence heuristics and thresholds are provisional, not calibrated probabilities. “Structured-only” means contextual checks did not run. A timeout does not imply there were no entities.</p>
+<p><a href="onboarding.html">Pairing and connection troubleshooting</a></p></details></div>
+<p class="footer-note">All processing is local. Website access is opt-in; manual checks and automatic submission review have separate, limited coverage. <a href="help.html">Read the coverage and privacy limits</a>.</p></main></div></body></html>

@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="icons/brand-32.png">
+  <title>Setup · Privacy Guardian</title>
+  <script src="ui-theme.js" data-page defer></script>
+  <link rel="stylesheet" href="ui.css">
+  <link rel="stylesheet" href="onboarding.css">
+  <script type="module" src="navigation.mjs"></script>
+  <script type="module" src="onboarding.js"></script>
+</head>
+<body class="workspace-page"><div class="page">
+<header class="sidebar"></header>
+<main id="main">
+  <div class="intro">
+    <p class="eyebrow">Setup</p>
+    <h1 id="setup-title">Set up protection</h1>
+    <p id="setup-progress" role="status">Checking your saved setup…</p>
+  </div>
+  <div class="section-card wizard">
+    <ol class="progress" aria-label="Setup progress">
+      <li id="progress-pair"><b>File</b><span id="pair-step">Not imported</span></li>
+      <li id="progress-connect"><b>Connect</b><span id="connection-step">Not checked</span></li>
+      <li id="progress-enable"><b>Turn on</b><span id="enable-step">Off</span></li>
+      <li id="progress-check"><b>Test</b><span id="check-step">Not checked</span></li>
+    </ol>
+    <div class="task">
+      <button id="back" hidden>← Back</button>
+      <section hidden>
+        <h2 tabindex="-1">Get your pairing file</h2>
+        <div class="first-time">
+          <div class="actions">
+            <h3>First-time setup</h3>
+            <button data-copy="extension-id" id="copy-id" aria-describedby="id-help">Copy ID</button>
+          </div>
+          <ol id="id-help">
+            <li>Double-click <strong>Start Privacy Guardian.cmd</strong> in the extracted folder. Review the download notice. To agree, press <kbd>Y</kbd> then <kbd>Enter</kbd>.</li>
+            <li>Skip loading the extension again. Choose <strong>Copy ID</strong>, paste it into the launcher when asked and press <kbd>Enter</kbd>.</li>
+            <li>Leave the window open. Return here and choose <strong>pairing.json</strong> below.</li>
+          </ol>
+          <div class="identity"><span>Extension ID</span> <code id="extension-id"></code></div>
+          <span role="status" id="copied"></span>
+          <details>
+            <summary>Python 3.12 and Windows requirements</summary>
+            <p>Use Windows 11, Chrome and 64-bit Python 3.12 with the Python launcher. Extract Privacy Guardian into a short folder you can write to, like <code>C:\Guardian</code>. First setup needs internet access for downloads.</p>
+            <p>On a new installation, follow the launcher prompt to open <code>chrome://extensions</code>. Turn on Developer mode, choose <strong>Load unpacked</strong> and select the displayed <strong>extension</strong> folder. If this page is open, skip that step and use Copy ID.</p>
+            <p>The helper runs on this computer. It saves settings and adds English name and place checks. Press Ctrl+C to stop it. Reopen the same launcher next time.</p>
+          </details>
+        </div>
+        <h3>Choose your file</h3>
+        <div class="file-choice">
+          <svg viewBox="0 0 52 56" aria-hidden="true">
+            <path d="M8 4h23l11 11v35H8zM31 4v12h11M16 24h16M16 31h9" />
+            <circle cx="35" cy="37" r="6"/><path d="m31 42-10 10m3-3 3 3m1-7 3 3"/>
+          </svg>
+          <div><strong>pairing.json</strong><span>Extracted folder → .local → pairing.json</span></div>
+          <label class="button primary" for="pairing">Choose file<input id="pairing" type="file" accept=".json,application/json" aria-describedby="pair-status pairing-help"></label>
+        </div>
+        <p class="hint" id="pairing-help">Use the file shown in the launcher. Keep it private. Never share its contents.</p>
+        <p class="notice" role="status" id="pair-status"></p>
+        <details>
+          <summary>Manual setup with PowerShell</summary>
+          <ol class="instructions">
+            <li>Open the project folder in File Explorer. Click the address bar, type <code>powershell</code> and press Enter.</li>
+            <li>If this is your first install, make sure you have 64-bit Python 3.12. Run this command and wait for the downloads and checks to finish.
+              <pre>py -3.12 scripts/setup_check.py</pre></li>
+            <li>Paste the command below into PowerShell and press Enter. It includes this extension’s ID.
+              <pre id="pair-command"></pre>
+              <button data-copy="pair-command">Copy pairing command</button>
+</li>
+            <li>Choose <strong>pairing.json</strong> above. If PowerShell says the file already exists, use the existing file for this installation. Keep the same extension ID when reloading.</li>
+          </ol>
+        </details>
+        <div class="actions"><button id="continue" class="primary" hidden>Continue with saved file →</button></div>
+      </section>
+      <section hidden>
+        <h2 tabindex="-1" id="connect-title">Start the local helper</h2>
+        <p id="limited" class="notice" data-tone="warning" hidden>Basic checks only. People, organisations and places aren’t being checked now.</p>
+        <p id="connect-lead">Your file is imported. Start the helper if it isn’t running yet.</p>
+        <p id="connection-status" class="notice" role="status"></p>
+        <div class="actions"><button id="check-connection" class="primary">Check helper connection</button></div>
+        <div class="command">
+          <h3>Need to start it again?</h3>
+          <p>Double-click <strong>Start Privacy Guardian.cmd</strong> in the same extracted folder. Keep the window open and check the connection again.</p>
+          <details><summary>Start manually with PowerShell</summary>
+          <p>Open PowerShell in the project folder, run this command and leave the window open.</p>
+          <pre id="helper-command">.\.venv\Scripts\python.exe -m helper</pre>
+          <button data-copy="helper-command">Copy command</button>
+          </details>
+        </div>
+        <details><summary>Still can’t connect?</summary>
+          <p>Wait for the helper to finish starting. If the model timed out, stop the helper with Ctrl+C and restart it. If access was rejected, go back and check the file matches this extension’s ID. Keep your saved settings.</p>
+        </details>
+      </section>
+      <section hidden>
+        <h2 tabindex="-1">Turn on protection</h2>
+        <p id="status" role="status"></p>
+        <p>Privacy Guardian checks supported drafts after you pause typing. It can pause some Send actions for review. You choose which sites to allow in the toolbar popup.</p>
+        <div class="actions">
+          <button id="enable" class="primary">Turn protection on</button>
+          <button id="next" class="primary">Continue to test →</button>
+          <button id="disable">Turn protection off</button>
+        </div>
+      </section>
+      <section hidden>
+        <h2 tabindex="-1" id="test-title">Test protection</h2>
+        <p id="sample-intro">Run a check with a fictional contact. Nothing goes to a website.</p>
+        <blockquote>Fictional contact: alex@example.com and 012-3456789.</blockquote>
+        <p id="test-status" class="notice" role="status"></p>
+        <div class="actions">
+          <a id="finish" class="button primary" href="composer.html" hidden>Try Private Composer →</a>
+          <button id="test-protection" class="primary">Run protection check</button>
+        </div>
+        <p class="hint">This tests the scan mode. It can’t confirm accuracy or whether a website will pause before sending.</p>
+        <details>
+          <summary>Try a local website demo</summary>
+          <p>Start the demo server in a second terminal, then choose a demo.</p>
+          <pre>.\.venv\Scripts\python.exe scripts/serve_fixture.py</pre>
+          <ul class="demo-links">
+            <li><a href="http://127.0.0.1:8765/writing.html" target="_blank" rel="noopener">Ordinary writing</a></li>
+            <li><a href="http://127.0.0.1:8765/fixture.html" target="_blank" rel="noopener">Form submission</a></li>
+            <li><a href="http://127.0.0.1:8765/adapters.html" target="_blank" rel="noopener">Chat and prompts</a></li>
+          </ul>
+          <p class="hint">Use fictional text. Enter sends in chat demos. Shift+Enter adds a line. In ordinary form text areas, Enter adds a line.</p>
+        </details>
+      </section>
+      <p class="notice" data-tone="warning" id="setup-mute" hidden>Checks are muted for 127.0.0.1. <a href="preferences.html#temporary-mutes">Unmute it</a> before trying a demo.</p>
+      <p id="failure" class="notice" data-tone="error" role="alert"></p>
+      <button id="retry" hidden>Retry</button>
+    </div>
+  </div>
+  <p id="basic-option" hidden>Prefer to start without the helper? <button id="basic">Use basic checks</button><br>
+    <span class="hint">Checks for formats like email addresses still work. English name and place checks and saving settings need the helper.</span></p>
+  <details class="coverage-details">
+    <summary>What can Privacy Guardian check?</summary>
+    <p>With protection on, the active supported editor is checked locally after about 800 ms without typing. The badge shows current results. Selected Send attempts are checked again. You can edit, return to your draft or continue once.</p>
+    <p>Manual checks and automatic Send reviews cover different editors and can miss information. Live Gmail and ChatGPT workflows are unverified.</p>
+    <p>Drafts are temporary. Composer saves only the mappings you choose for Windows recovery. Settings and confidential terms stay in the local database and extension cache. Optional summaries start off. <a href="help.html">Coverage and privacy limits</a></p>
+  </details>
+</main></div></body></html>

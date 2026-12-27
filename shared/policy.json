@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "categories": ["email", "phone", "payment_card", "identity", "passport", "ipv4", "credential", "custom_term", "person", "organisation", "location"],
+  "defaults": {
+    "warning_threshold": 40,
+    "enabled_categories": ["email", "phone", "payment_card", "ipv4", "credential", "custom_term", "person", "organisation", "location"],
+    "ner_enabled": true,
+    "event_storage_enabled": false
+  },
+  "max_rules": 32,
+  "max_pattern_code_points": 128,
+  "max_label_code_points": 64,
+  "max_regex_atoms": 32,
+  "max_regex_repeat": 32,
+  "max_regex_span": 128,
+  "max_match_steps": 2000000,
+  "max_candidates": 2000,
+  "blank_code_points": [9, 10, 11, 12, 13, 28, 29, 30, 31, 32, 133, 160, 5760, 8192, 8193, 8194, 8195, 8196, 8197, 8198, 8199, 8200, 8201, 8202, 8232, 8233, 8239, 8287, 12288],
+  "max_mutes": 128,
+  "max_mute_seconds": 86400,
+  "max_events": 5000
+}

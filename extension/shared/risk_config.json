@@ -1,0 +1,61 @@
+{
+  "config_version": 1,
+  "provisional": true,
+  "weights": {"email": 25, "phone": 25, "payment_card": 85, "identity": 85, "passport": 85, "ipv4": 10, "credential": 90, "custom_term": 45, "person": 20, "organisation": 10, "location": 15},
+  "quantity_caps": {"email": 2, "phone": 2, "payment_card": 1, "identity": 1, "passport": 1, "ipv4": 2, "credential": 1, "custom_term": 2, "person": 2, "organisation": 2, "location": 2},
+  "bonuses": [
+    {"id": "contact_combination", "categories": ["email", "phone"], "points": 10},
+    {"id": "identity_contact", "categories": ["identity", "phone"], "points": 10}
+  ],
+  "destination_modifiers": {"non_https": 5, "cross_origin": 5},
+  "levels": [{"minimum": 0, "label": "informational"}, {"minimum": 20, "label": "low"}, {"minimum": 40, "label": "moderate"}, {"minimum": 70, "label": "high"}],
+  "default_review_threshold": 40,
+  "strong_confirmation_threshold": 70,
+  "phone_followup": {
+    "label": "\\b(?:(?:no\\.?|nombor)[ \\t]{1,4})?telefon(?:[ \\t]{1,4}(?:pejabat|rumah|bimbit))?[ \\t]{0,8}[:=][ \\t]{0,8}$",
+    "action": "^[ \\t,;–—-]{0,8}(?:(?:please|sila|tolong|mohon) )?(?:call (?:back|balik)|(?:hubungi|telefon) (?:semula|balik)|untuk (?:booking|tempahan)|(?:try(?: again)?|cuba(?: lagi)?) (?:after|later|tomorrow|esok|pagi|petang|malam|selepas|lepas))\\b",
+    "heading": "^(?:public|official|shared|support|website|hotline|reception|switchboard|directory|help ?desk|staff|colleague|teammate|awam|umum|rasmi|orang ramai|kaunter|direktori|laman web(?: rasmi)?|sample|contoh|dummy|placeholder|demo|example|test|ujian|mock|fictional)$",
+    "published": "\\b(?:(?:public|publicly listed|published|official|general|shared|support|staff|internal|website|reception|help ?desk|directory) (?:support |contact |office )?(?:phone|number|line|contact|hotline|reception|switchboard|directory|help ?desk|listing|telefon|talian)|(?:phone|number|line|contact) (?:is |was )?(?:public|published|official|shared|publicly listed)|open to (?:the )?public|(?:number|phone|line|contact|booking) (?:is )?(?:on|from) (?:the |our )?(?:official )?website|(?:nombor|telefon|talian|direktori|tempahan|kaunter)(?: ini| telefon)? (?:umum|awam|rasmi|orang ramai|bantuan|kaunter|staf|kakitangan)|(?:untuk|kepada) (?:orang ramai|umum|awam))\\b",
+    "example": "\\b(?:(?:sample|dummy|placeholder|demo|example|test|mock|fictional) (?:number|phone|contact|data)|(?:contoh|ujian) (?:nombor|telefon|talian|data)|(?:booking|tempahan) (?:demo|ujian|test))\\b",
+    "negated": "\\b(?:not|isn't|isn’t|bukan|bukannya|tidak) (?:a |the )?$",
+    "owner": "\\b(?:^(?:(?:this|that|here|it) is |(?:please )?(?:use|try|call|contact|reach me at|call me on) )?(?:my|our) (?:(?:own|new|work|personal|private|unlisted|unpublished|confidential|non[ -]public|direct|office|home|home) ){0,2}(?:number|phone|line|contact|mobile|cell|telefon|nombor)|(?:number|line|phone|telefon) (?:(?:is )?(?:mine|ours)|belongs to (?:me|us))|(?:call|ring|reach|contact|text|phone|hubungi|telefon)(?: (?:back|balik|semula))?(?: to)? (?:me|us|saya|kami|aku)|(?:nombor|telefon|talian|pejabat|no\\.? tel)(?: (?:(?:ini |itu )?(?:milik|kepunyaan)|ini|itu|kerja|rumah|peribadi|telefon))? (?:saya|kami|aku|sendiri)|(?:saya|kami|aku) punya (?:nombor|telefon|talian))\\b",
+    "denial": "\\b(?:(?:jangan|tidak|tak|bukan|never|not|don['’]t)(?: (?:please|ever|perlu|boleh|untuk))? (?:call|phone|ring|contact|try|callback|booking|telefon|hubungi|panggil|cuba|tempahan)|(?:no|tanpa) (?:calls?|callbacks?|panggilan))\\b",
+    "source": "^(?:(?:(?:(?:this|the|that) )?(?:number|phone|line|contact|it|this|booking)(?: is| was)? )?(?:listed|published|printed|posted|available) (?:on|in|at) (?:the |our |a )?(?:official |public |company )?(?:website|directory|site|listing)|(?:(?:nombor|telefon|talian|tempahan|booking)(?: ini)? )?(?:(?:disenaraikan|diterbitkan|tertera|ada) )?(?:di|dari|daripada) (?:laman web|direktori))\\b"
+  },
+  "disclosure": {
+    "attributed": "\\b(?:customers?|clients?|members?|buyers?|patients?|tenants?|pelanggan|ahli|pembeli|pesakit|penyewa)(?:['’]s)?(?: (?:message|chat|wrote|said|says|tulis|berkata))?[ \\t]*:[ \\t]*[\"“‘'][^\"”’\\r\\n]{0,112}$",
+    "action": "\\b(?:forward|send|share|publish|post|paste|upload|brief|pass on|disclose|hantar(?:kan)?|kirim(?:kan)?|beri(?:kan)?|kongsi|kongsikan|sebarkan|muat naik|letak|bagi|serahkan)\\b",
+    "negated": "\\b(?:don['’]t|won['’]t|cannot|can['’]t|never|not|no|avoid|without|jangan|tidak|tak|bukan|dilarang)(?: (?:ever|please|to|for|boleh|sila|perlu|sesekali|sekali-kali|untuk|akan)){0,3}[ \\t]*$",
+    "broadcast": "\\b(?:(?:public|open) (?:forum|group|channel|website|site|feed|drive|page|post|board|job board|chat)|social media|(?:group|kumpulan|forum|laman web|website|saluran|ruang|chat) (?:terbuka|awam|umum|luar)|media sosial|for everyone to see|untuk tatapan umum)\\b",
+    "external": "\\b(?:(?:to|with|for|ke|kepada|dengan|bagi|brief) (?:(?:the|a|an|our|pihak|seorang) )?(?:(?:outside|external|third[ -]party|advertising) )?(?:vendor|supplier|agency|freelancer|contractor|third[ -]party|pembekal|agensi|ejen|kontraktor|pihak ketiga|orang luar))\\b",
+    "private": "\\b(?:customers?|clients?|members?|patients?|buyers?|tenants?|complainants?|passengers?|students?|account holders?|colleagues?|co-?workers?|teammates?|pelanggan|klien|ahli|pesakit|pembeli|penyewa|pengadu|penumpang|pelajar|pemegang akaun|rakan (?:sekerja|setugas))\\b",
+    "own": "\\b(?:(?:my|our) (?:(?:own|work|personal|private|unlisted|unpublished|confidential|non[ -]public|office|direct|home) ){0,2}(?:phone|number|mobile|line|address|email|e-mail|inbox|contact)|(?:phone|number|contact|email|emel|telefon|talian|nombor|alamat)(?: (?:telefon(?: terus| langsung)?|kerja|peribadi|sulit|rahsia|tidak tersenarai|tidak disenaraikan|rumah|terus|langsung))? (?:saya|kami|aku)|(?:call|contact|reach|email) me|(?:telefon|hubungi) saya)\\b",
+    "published": "\\b(?:(?:public|official|published|shared|support|reception|general|help ?desk) (?:support |office |contact )?(?:phone|mobile|number|line|email|e-mail|inbox|address|contact|hotline|switchboard)|(?:talian|telefon|emel|alamat|nombor)(?: telefon)? (?:umum|awam|rasmi|bantuan|kaunter)|customer (?:care|service|support)|hotline|switchboard|helpline|(?:demo|sample|dummy|fictional|contoh|rekaan) (?:phone|number|email|nombor|telefon|emel))\\b",
+    "field_break": "[.!?;][ \\t]*[\\r\\n]+(?=[ \\t]*[A-Za-z ]{2,30}[:=])"
+  },
+  "contact_rules": [
+    [-17,"\\b(?:sample|dummy|fictional|placeholder|mock|sandbox|example (?:data|address|number)|test (?:data|account|number|address)|contoh|rekaan|ujian)\\b"],
+    [-16,"\\b(?:my (?:(?:own|new|work|personal|private|unlisted|unpublished|confidential|non[ -]public|direct|office|home) ){0,2}(?:e-?mail|phone|number|mobile|cell|address|inbox|contact|whatsapp)|(?:call|reach|contact|text|email|ring) me (?:at|on|via)|(?:(?:nombor|telefon|emel|alamat|inbox|e-?mail|no[.]? tel)|hubungi|call|meja|pejabat|talian|telefon) (?:kerja |peribadi |sulit |rahsia |tidak tersenarai |tidak disenaraikan )?(?:saya|kami)|(?:my|our) (?:co-?worker|colleague|teammate|manager|supervisor)|(?:colleague|teammate|co-?worker)['’]s|rakan (?:sekerja|setugas))\\b"],
+    [15,"\\b(?:(?:private|personal|unlisted|unpublished|non[ -]public|confidential) (?:(?:home|contact|phone|mobile) )?(?:e-?mail|phone|number|mobile|cell|address|inbox|contact|whatsapp|line)|(?:his|her|their|(?:customers?|clients?|buyers?|members?|subscribers?|patients?|students?|applicants?|tenants?|parents?|guardians?|guests?|recipients?|passengers?|complainants?|account holder|owner|caller|donor|resident|visitor|driver|courier|pelanggan|klien|pembeli|penyewa|pemohon|penjaga|penumpang|pesakit|penerima|pemilik|pelajar|ahli)['’]s) (?:new |own |direct )?(?:e-?mail|phone|number|mobile|cell|address|inbox|contact|whatsapp)|(?:nombor|telefon|emel|alamat|inbox|e-?mail|no[.]? tel) (?:peribadi|personal|sulit|rahsia|tidak tersenarai|tidak disenaraikan|(?:sendiri )?(?:dia|beliau|mereka|customers?|clients?|buyers?|members?|subscribers?|patients?|students?|applicants?|tenants?|parents?|guardians?|guests?|recipients?|passengers?|complainants?|account holder|owner|caller|donor|resident|visitor|driver|courier|pelanggan|klien|pembeli|penyewa|pemohon|penjaga|penumpang|pesakit|penerima|pemilik|pelajar|ahli))|(?:nombor|alamat) (?:rumah|bimbit) (?:dia|beliau)|(?:third[ -]party|external) (?:contact|coordinator|contractor|agent))\\b"],
+    [-13,"\\b(?:(?:public|published|general|official|shared|support|reception|office|desk) (?:support |help |contact )?(?:(?:e-?mail|phone|number|mobile|cell|address|inbox|contact|whatsapp)|line|mailbox)|(?:staff|internal|employee) directory|direktori (?:staf+|kakitangan)|(?:talian|(?:nombor|telefon|emel|alamat|inbox|e-?mail|no[.]? tel)) (?:umum|awam|rasmi|pejabat)|colleagues?|teammates?|co-?workers?|our team)\\b"],
+    [10,"\\b(?:(?:he|she|they|(?:bekas|former) (?:staf+|pekerja|employee)|dia|beliau|mereka) (?:\\w{1,20} ){0,6}(?:gave|provided|supplied|left|wrote|bagi|beri|tinggal|tulis)|(?:customer|patient|client|member|subscriber) (?:file|record|profile)|(?:rekod|profil|fail) (?:pelanggan|ahli|pesakit))\\b"],
+    [-9,"\\b(?:customer (?:service|support|care)|public|published|website|listed|printed on|hotline|helpline|(?:front|service|admin|help) ?desk|help ?cent(?:re|er)|reception|official|rasmi|awam|umum|kaunter|laman web|talian bantuan|pejabat|(?:call|reach|contact|email|text) me(?!['\"’”]))\\b"],
+    [6,"\\b(?:customers?|clients?|buyers?|members?|subscribers?|patients?|students?|applicants?|tenants?|parents?|guardians?|guests?|recipients?|passengers?|complainants?|account holder|owner|caller|donor|resident|visitor|driver|courier|pelanggan|klien|pembeli|penyewa|pemohon|penjaga|penumpang|pesakit|penerima|pemilik|pelajar|ahli|my (?:friend|brother|sister|mother|father|wife|husband|daughter|son)|mum|mom|dad|mak|ayah|ibu|bapa)\\b"],
+    [-16,"\\b(?:telefon|talian) (?:rumah|tetap) (?:peribadi )?(?:saya|kami)[ \\t:=]{0,12}$"],
+    [15,"\\b(?:telefon|talian) (?:rumah|tetap)(?:nya| (?:peribadi|beliau|dia|mereka))[ \\t:=]{0,12}$"],
+    [3,"\\b(?:his|her|him|their|them|he|she|dia|mereka|beliau)\\b"]
+  ],
+  "review_context": {
+    "self": "\\b(?:i am|i['’]m|my name is|saya|nama saya|this is me|our (?:agent|staff|clerk|technician|manager|supervisor)|staff member|staf kami)[:, ]+$",
+    "background": "\\b(?:public (?:event|directory|listing|profile|speaker)|example|sample|placeholder|training|demo|sandbox|mock|dummy|tutorial|screenshot|staff|on duty|our team|our office|colleague|co-?worker|rakan sekerja|pejabat kami|staf|bertugas|contoh|latihan|rekaan|awam)\\b",
+    "technical": "\\b(?:sync|click|upload|download|export|import|spinner|dashboard|blank page|button|dropdown|toolbar|error code|bug|interface|screen|paparan|skrin|butang|muat turun)\\b",
+    "private_role": "\\b(?:customer|client|tenant|buyer|recipient|passenger|patient|member|guest|pelanggan|ahli|penerima|pesakit|penyewa|penumpang)\\b",
+    "colleague": "\\b(?:co-?workers?|colleagues?|teammates?|our team|rakan sekerja|rakan setugas)\\b",
+    "alias": "^(?:[ \\t,(/|\\[“\"'‘:-]{0,8})$|\\b(?:alias|aka|a/k/a|known as|goes by|called|nickname|handle|prefers|panggil|dipanggil|dikenali|nama|samaran|panggilan)\\b",
+    "forward": "\\b(?:forwarded|original message|from(?=:)|sent by|dikirim oleh|dipanjangkan)\\b",
+    "link": "^[ \\t\\r\\n,(:;|/-]*(?:(?:is |was )?(?:with|of|from|at|works? (?:at|for)|employed by|dari|daripada|di|bekerja di)|(?:company|organisation|organization|employer|org|syarikat|majikan|organisasi)(?: name)?[ \\t]*[:=])[ \\t]*$",
+    "reverse": "^[ \\t\\r\\n,;|/-]*(?:name|contact|nama|customer|pelanggan|client)(?: name| pelanggan)?[ \\t]*[:=][ \\t]*$",
+    "signature": "(?:^|[\\r\\n])(?:best regards|kind regards|regards|many thanks|thanks(?: again)?|cheers|sincerely|terima kasih|salam hormat)[ \\t]*,[ \\t\\r\\n]*$",
+    "separator": "^[ \\t\\r\\n,|/·-]{1,8}$"
+  }
+}

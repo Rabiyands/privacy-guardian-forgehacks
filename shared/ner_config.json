@@ -1,0 +1,15 @@
+{
+  "config_version": 1,
+  "model": "en_core_web_sm",
+  "model_version": "3.8.0",
+  "spacy_version": "3.8.16",
+  "labels": {"PERSON": "person", "ORG": "organisation", "GPE": "location", "LOC": "location",
+             "SUPPORT_NAME": "person", "SUPPORT_ALIAS": "person", "SUPPORT_ORG": "organisation",
+             "WORK_PERSON": "person", "WORK_ORGANISATION": "organisation"},
+  "confidence": 0.6,
+  "confidence_policy": "fixed_heuristic_not_probability",
+  "startup_timeout_seconds": 30,
+  "inference_timeout_seconds": 1.25,
+  "max_text_code_points": 10000,
+  "max_candidates": 2000
+}

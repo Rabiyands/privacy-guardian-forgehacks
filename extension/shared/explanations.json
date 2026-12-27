@@ -1,0 +1,87 @@
+{
+  "email_disclosure": {
+    "category": "Email address",
+    "reason": "May identify or contact someone and may be reused outside this task.",
+    "safer_alternative": "Remove it, use a placeholder, or share it intentionally with the intended recipient."
+  },
+  "phone_disclosure": {
+    "category": "Telephone number",
+    "reason": "May enable unwanted contact or help link information about someone.",
+    "safer_alternative": "Remove the number or replace it with [PHONE] when it is unnecessary."
+  },
+  "payment_card_disclosure": {
+    "category": "Payment-card-like number",
+    "reason": "The format and checksum resemble payment data; this does not verify a real account.",
+    "safer_alternative": "Remove it from messages and use the intended payment workflow if needed."
+  },
+  "identity_disclosure": {
+    "category": "Scenario identity number",
+    "reason": "Matches an explicitly enabled synthetic identity format.",
+    "safer_alternative": "Replace with [IDENTITY] unless the recipient needs the identifier."
+  },
+  "my_identity_disclosure": {
+    "category": "Labelled identity number",
+    "reason": "An explicit Kad Pengenalan or MyKad label precedes a 12-digit identity-like format. This does not establish validity.",
+    "safer_alternative": "Remove the number or replace it with [IDENTITY]."
+  },
+  "passport_disclosure": {
+    "category": "Passport number (selected format)",
+    "reason": "A nearby passport label and selected number format suggest a passport identifier.",
+    "safer_alternative": "Replace with [PASSPORT] unless intentional disclosure is necessary."
+  },
+  "ipv4_disclosure": {
+    "category": "IPv4 address",
+    "reason": "May reveal network context; public and private addresses are not inherently confidential.",
+    "safer_alternative": "Use [IP_ADDRESS] if the exact address is unnecessary."
+  },
+  "credential_disclosure": {
+    "category": "Credential-like value",
+    "reason": "A nearby credential label and value shape suggest a secret; validity is not verified.",
+    "safer_alternative": "Remove the value or replace it with [CREDENTIAL]."
+  },
+  "api_key_disclosure": {
+    "category": "API-key-like value",
+    "reason": "An API key label suggests this value may grant access to a service.",
+    "safer_alternative": "Replace the value with [API_KEY] before sharing."
+  },
+  "custom_term_disclosure": {
+    "category": "Configured confidential term",
+    "reason": "Matches an explicitly supplied local term.",
+    "safer_alternative": "Use a neutral placeholder or confirm that sharing is intended."
+  },
+  "customer_reference_disclosure": {
+    "category": "Possible customer reference",
+    "reason": "A customer or account label accompanies this identifier. It could link the report to a customer record.",
+    "safer_alternative": "Replace the reference with a placeholder and keep the error details."
+  },
+  "person_context": {
+    "category": "Possible person (contextual)",
+    "reason": "The local model or a support report cue suggests a name or alias. It may be public, fictional or mistaken. The score uses a fixed heuristic.",
+    "safer_alternative": "Check whether the name is needed and whether sharing it is intentional."
+  },
+  "organisation_context": {
+    "category": "Possible organisation (contextual)",
+    "reason": "The local model or a support report cue suggests an organisation. Public organisations are often harmless context. Check whether the affiliation is private.",
+    "safer_alternative": "Check the context and share deliberately if appropriate."
+  },
+  "location_context": {
+    "category": "Possible location (contextual)",
+    "reason": "The local English model labelled a place-like span. A public place is not automatically sensitive, and this is not full address or precise location detection.",
+    "safer_alternative": "Consider whether a less specific place is sufficient."
+  },
+  "us_ssn_disclosure": {
+    "category": "Labelled US SSN-like number",
+    "reason": "An explicit Social Security/SSN label accompanies a selected US-format identifier. Format checks do not establish issuance, ownership or identity validity.",
+    "safer_alternative": "Remove it or replace it with [IDENTITY] unless the intended recipient needs it."
+  },
+  "credential_repeat": {
+    "category": "Repeated possible credential",
+    "reason": "This exact value also appears as a possible credential elsewhere in this draft.",
+    "safer_alternative": "Check each copy before sharing. Remove every occurrence you do not intend to disclose."
+  },
+  "credential_context_disclosure": {
+    "category": "Possible password, sign-in code or access secret",
+    "reason": "A configured password, OTP/verification-code, PIN, API/access-token or backup/recovery label accompanies this complete value. A bounded one-edit label comparison may identify a typo. These are local contextual candidates, not proof of a working secret or calibrated probabilities. Quoted values preserve their original contents and offsets.",
+    "safer_alternative": "Remove the secret or use a neutral category placeholder, unless sharing it with this recipient is intentional."
+  }
+}

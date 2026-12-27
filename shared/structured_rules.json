@@ -1,0 +1,794 @@
+{
+  "config_version": 1,
+  "max_text_code_points": 10000,
+  "max_custom_terms": 20,
+  "max_custom_term_code_points": 64,
+  "categories": {
+    "email": {
+      "priority": 40,
+      "enabled": true,
+      "explanation_key": "email_disclosure"
+    },
+    "phone": {
+      "priority": 35,
+      "enabled": true,
+      "explanation_key": "phone_disclosure"
+    },
+    "payment_card": {
+      "priority": 90,
+      "enabled": true,
+      "explanation_key": "payment_card_disclosure"
+    },
+    "identity": {
+      "priority": 80,
+      "enabled": false,
+      "explanation_key": "identity_disclosure"
+    },
+    "passport": {
+      "priority": 80,
+      "enabled": false,
+      "explanation_key": "passport_disclosure"
+    },
+    "ipv4": {
+      "priority": 20,
+      "enabled": true,
+      "explanation_key": "ipv4_disclosure"
+    },
+    "credential": {
+      "priority": 100,
+      "enabled": true,
+      "explanation_key": "credential_disclosure"
+    },
+    "custom_term": {
+      "priority": 70,
+      "enabled": true,
+      "explanation_key": "custom_term_disclosure"
+    },
+    "person": {
+      "priority": 10,
+      "enabled": false,
+      "explanation_key": "person_context"
+    },
+    "organisation": {
+      "priority": 8,
+      "enabled": false,
+      "explanation_key": "organisation_context"
+    },
+    "location": {
+      "priority": 6,
+      "enabled": false,
+      "explanation_key": "location_context"
+    }
+  },
+  "rules": [
+    {
+      "rule_id": "support.customer_reference",
+      "category": "custom_term",
+      "explanation_key": "customer_reference_disclosure",
+      "pattern": "(?<![A-Za-z0-9_@+./-])((?!(?:ID|NO|REF|ACC|CRM|KEY|AKA|SY|TU|NI|TEL|THE|MY|IS|DIA|CALL|AK|CIF|ACCT|CUST|CID|A/C) )(?:[A-Z]{2,4} )[0-9]{2,8}(?: [0-9]{2,6})?|[0-9]{2,5} [0-9]{3,6}(?: [0-9]{2,5})?|(?=[A-Za-z0-9_./-]{0,39}[0-9])[A-Za-z0-9][A-Za-z0-9_./-]{2,38}[A-Za-z0-9])(?![A-Za-z0-9_@/+-]|\\.[A-Za-z0-9])",
+      "flags": "",
+      "group": 1,
+      "validator": "customer_reference",
+      "boundary": "word",
+      "confidence": 0.9,
+      "context": {
+        "owner": "(?:customer|client|cust|cli|clt|acct?|a/c|account|pelanggan|akaun|ak|profil|profile|member(?:ship)?|mbr|subscriber|langganan|ahli|keahlian|crm|cif|cid|buyer|payer|pembeli|penyewa|pemegang|penjaga|pemilik)",
+        "key": "(?:(?:(?:record|reference|ref|account|file|profile|registration|membership|rekod|akaun|rujukan) )?(?:id|identifier|number|num|no|code|key|locator|ref(?:erence)?)|record|file|ruj(?:ukan)?|kod|nombor|rekod|fail|bil)",
+        "bridge": "(?:[ \\t_./-]{1,4}|(?=id|ref|no|number|code))",
+        "leftLink": "\\.?(?:[ \\t]+(?:saya|sy|kami|anda|ni|ini|tu|dia|lama|baru|yang|yg|ialah|adalah|is|was|key|dlm|in full|labelled|under no|for|as|under|here|reads|shows|instead|in the system|on file|tertera|tersebut|sebenar|tercatat|tetap|[a-z]{1,18}nya)){0,4}[ \\t:;=,|>#.→–—-]{0,12}(?:\\r?\\n[ \\t]{0,8})?[\"'‘“(\\[]?$",
+        "rightLink": "^(?:[.][ \\t]{1,4}(?:that|this|it)(?: is|[\\u2019\\x27]s) (?:my|our|their) (?=payer (?:id|number|ref(?:erence)?)\\b)|(?:[ \\t]{1,4}(?=(?:next to|beside|under|below|(?:di )?(?:sebelah|bawah)|/ ))|(?:[\"'’”)\\]]?[ \\t]*[,(←–—-][ \\t]*|[ \\t]+(?:for|in|is|identifies|belongs to|ialah|adalah|ni|tu)[ \\t]+|[ \\t]*\\r?\\n[ \\t]*)(?:(?:my|our|their|this|your|the|that['’]s|ini|ni|tu|ialah|adalah|untuk|in|on|from|milik|bagi)[ \\t]+){0,4}))",
+        "otherLeft": "(?:(?:merchant|subscriber|payer|billing|supplier|vendor) (?:id|number|ref) (?:with|at) [a-z]{5,28} (?:is|was)|(?:invoice|quotation|purchase order)(?: [a-z]{1,18}){0,2}[.,:;-]? {1,4}(?:vendor|supplier|merchant) (?:id|number|ref)|(?:(?:party|customer|member|subscriber|client)(?: id)?(?:[ \\t]{0,4}[|][ \\t]{0,4}[a-z]{2,12}(?: [a-z]{2,12})?){1,3}(?=\\r?\\n)|(?:(?:under|below|beside|next to) (?:my|our|the customer['’]s) name,? (?:it says|there['’]s|there is|it reads)|(?:number|code|key) (?:you use )?for (?:my|our) (?:whole )?(?:fleet|account|membership|subscription|profile)|(?:(?:contract holder|account holder|policyholder|patron|student|learner|patient|tenant|resident|applicant|recipient|pemohon|pesakit|pelajar|penyewa|pemegang akaun|klien|pengguna) (?:record |file |registration )?(?:id|no|number|code|ref(?:erence)?|key|identifier)|(?:no[.]?|nombor|rujukan|kod|id) (?:klien|pengguna|pelajar|pesakit|pemohon|penyewa)|file under|(?:code|number|key) (?:for|you use for) (?:me|us|my|our)|(?:find|look up|listed|registered|stored|recorded|filed|billed) (?:me |us )?(?:as|under|by)|(?:daftar|sistem|rekod|akaun|acc) (?:[a-z]{2,14} )?(?:saya|sy|kami)|(?:my|our|their) (?:service |billing |trade |master )?(?:record|file|profile)|no fail (?:sy|saya|kami)|(?:record|profile|account) (?:labelled|under|ending|number)|(?:billing|trade|subscriber|service|buyer|master|personal) (?:record|profile|account),? (?:key|id|no)|(?:family|party|billing|registration|service|personal|user|pengguna|penjaga) (?:di bawah |under )?(?:no|id|ref|num|key|number)|(?:bills?|charges?|registered|listed|files?|filed|stored|recorded) [a-z &]{2,26} under|(?:acct?|akaun|pelanggan) (?:yg|yang) [a-z ]{2,20} (?:tu|ini|ni)|(?:account|membership|profile|subscription) (?:[a-z]+ ){0,2}(?:ends [0-9]{1,4}, in full|(?:actually )?use is)))))",
+        "otherRight": "(?:(?:next to|beside|under|below) (?:my|our) name|(?:di )?(?:sebelah|bawah) nama (?:saya|kami)|/ (?:that['’]s |that is )?(?:me|us) on (?:their|your|the) books|(?:number (?:against|under) my name|(?:identifies|belongs to) (?:my|our|the) (?:account|profile|contract holder|client)|(?:code|key|number) for (?:us|me)|(?:my|our) (?:account|profile|contract holder)|us on (?:your|their) books|(?:my |the )?(?:login|billing|buyer|registration|customer|client|membership|personal|subscriber|user|account|crm) (?:record|master|profile|entry)))",
+        "prefix": "^(?:cus(?:t(?:omer)?)?|client|acct|cid|pelanggan|akaun|member|mbr|cif)[_./-]?[a-z]?[0-9]{3,}",
+        "rejectValue": "^(?:rm[0-9]|(?:err(?:or)?|http|ticket|tkt|bug|trace|req|status|build|test|example|ord(?:er)?|inv(?:oice)?|bill|sku|case|log|tmp|usd|myr|ver(?:sion)?)[_./-]?[0-9]|v[0-9]+[.-]|[0-9]{1,4}[-/][0-9]{1,2}[-/][0-9]{1,4}T|[0-9]+(?:\\.[0-9]+)+$|(?:(?:19|20)[0-9]{2}[-/](?:0?[1-9]|1[0-2])[-/](?:0?[1-9]|[12][0-9]|3[01])|(?:0?[1-9]|[12][0-9]|3[01])[-/](?:0?[1-9]|1[0-2])[-/](?:[0-9]{2}|[0-9]{4}))$|(?:19|20)[0-9]{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12][0-9]|3[01])$|01[ -]?[0-9](?:[ -]?[0-9]){7,9}$|601[0-9](?:[ -]?[0-9]){7,8}$|[0-9](?:[ -]?[0-9]){10,}$)|[./][a-z]{2,}$|[./_-]{2}",
+        "rejectLeft": "(?:[/?&]|(?:https?://|www\\.|[?&/][a-z0-9_./-]+[?&=])\\S*|\\b(?:ticket|tkt|case|trace|issue|bug|version|release|ver|patch|build|error|err|status|http|fault|ralat|versi|log|request|order|pesanan|invoice|sku|subtotal|total|price|harga|jumlah|promo|voucher|coupon|serial|phone|tel|telefon|mobile|tracking|amount|rm|usd|myr|route|path|row|username|handle|alias|nama pengguna|(?:notifikasi|mesej|pesanan) untuk akaun|login|line|baris|sample|example|demo|test)(?:[ \\t_-]+(?:number|code|id|no|key|ref|is|was|kod|client|account|customer|cust|pelanggan|acct|dia)){0,3}[ \\t:=#.,>-]{0,10}|[$€£])$",
+        "rejectRight": "^(?:[ \\t]*(?:%|kg\\b|MYR\\b|USD\\b|RM\\b|(?:is |was )?(?:an? |the )?(?:error|fault|version|ticket|order number|promo code)\\b)|,[0-9]|[ -][0-9])"
+      }
+    },
+    {
+      "rule_id": "email.ascii",
+      "category": "email",
+      "pattern": "[A-Za-z0-9._%+-]+@(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\\.)+[A-Za-z]{2,24}",
+      "flags": "",
+      "group": 0,
+      "validator": "email",
+      "boundary": "email",
+      "confidence": 1.0
+    },
+    {
+      "rule_id": "phone.my_mobile_dotted",
+      "category": "phone",
+      "pattern": "(?:\\+60[ .-]?|0)1[0-9]\\.[0-9]{3,4}\\.[0-9]{4}",
+      "flags": "",
+      "group": 0,
+      "validator": "my_mobile",
+      "boundary": "numeric",
+      "confidence": 0.9
+    },
+    {
+      "rule_id": "phone.my_mobile",
+      "category": "phone",
+      "pattern": "(?:\\+60[ -]?1[0-9](?:[ -]?[0-9]){7,8}|01[0-9](?:[ -]?[0-9]){7,8})",
+      "flags": "",
+      "group": 0,
+      "validator": "my_mobile",
+      "boundary": "numeric",
+      "confidence": 0.9
+    },
+    {
+      "rule_id": "card.luhn",
+      "category": "payment_card",
+      "pattern": "[0-9](?:[ -]?[0-9]){12,18}",
+      "flags": "",
+      "group": 0,
+      "validator": "luhn",
+      "boundary": "numeric",
+      "confidence": 1.0
+    },
+    {
+      "rule_id": "identity.scenario_pg",
+      "category": "identity",
+      "pattern": "identity_id[ \\t]*[:=][ \\t]*(PG-[0-9]{8})",
+      "flags": "i",
+      "group": 1,
+      "validator": "scenario_identity",
+      "boundary": "word",
+      "confidence": 0.85
+    },
+    {
+      "rule_id": "passport.scenario_pg",
+      "category": "passport",
+      "pattern": "passport[ \\t]*[:=][ \\t]*(PG[0-9]{7})",
+      "flags": "i",
+      "group": 1,
+      "validator": "scenario_passport",
+      "boundary": "word",
+      "confidence": 0.85
+    },
+    {
+      "rule_id": "ipv4.range",
+      "category": "ipv4",
+      "pattern": "[0-9]{1,3}(?:\\.[0-9]{1,3}){3}",
+      "flags": "",
+      "group": 0,
+      "validator": "ipv4",
+      "boundary": "ipv4",
+      "confidence": 1.0
+    },
+    {
+      "rule_id": "credential.code_before_label",
+      "category": "credential",
+      "pattern": "([0-9]{4,12})[ \\t]{1,4}(?:is (?:your |my |the )?(?:OTP|(?:one[ -]time|login|sign[ -]?in|verification|security|authentication) (?:code|passcode|password))|(?:ialah|adalah) kod (?:OTP|pengesahan|keselamatan|log masuk))\\b",
+      "flags": "i",
+      "group": 1,
+      "validator": "otp_numeric",
+      "boundary": "labelled_numeric",
+      "confidence": 0.9,
+      "explanation_key": "credential_context_disclosure"
+    },
+    {
+      "rule_id": "credential.code_before_purpose",
+      "category": "credential",
+      "pattern": "(?:use|enter|type|gunakan|masukkan)[ \\t]{1,6}([0-9]{4,12})[ \\t]{1,6}(?:to (?:log[ -]?in|sign[ -]?in|verify (?:my |your |the )?(?:login|account|identity))|untuk (?:log masuk|sahkan akaun))\\b",
+      "flags": "i",
+      "group": 1,
+      "validator": "otp_numeric",
+      "boundary": "labelled_numeric",
+      "confidence": 0.9,
+      "explanation_key": "credential_context_disclosure"
+    },
+    {
+      "rule_id": "credential.authorization_basic",
+      "category": "credential",
+      "pattern": "authorization[ \\t]{0,6}:[ \\t]{0,6}basic[ \\t]{1,6}(?!disabled\\b|inactive\\b|redacted\\b)([A-Za-z0-9+/]{8,256}={0,2})(?=[.,;!?]?(?:[ \\t\\r\\n]|$))",
+      "flags": "i",
+      "group": 1,
+      "validator": "basic_header",
+      "boundary": "bearer",
+      "confidence": 0.9,
+      "explanation_key": "credential_context_disclosure"
+    },
+    {
+      "rule_id": "credential.bearer_value",
+      "category": "credential",
+      "pattern": "bearer[ \\t]{1,6}([A-Za-z0-9._~+/-]{7,255}[A-Za-z0-9_~+/-]={0,2})(?=[.,;!?]?(?:[ \\t\\r\\n]|$))",
+      "flags": "i",
+      "group": 1,
+      "validator": "credential",
+      "boundary": "bearer",
+      "confidence": 0.9,
+      "explanation_key": "credential_context_disclosure"
+    },
+    {
+      "rule_id": "credential.malay_otp",
+      "category": "credential",
+      "pattern": "(?:otp|kod (?:pengesahan|keselamatan))(?:[ \\t]{1,4}(?:untuk[ \\t]{1,4}|milik[ \\t]{1,4})?(?:pelanggan|pengguna|pembeli|penyewa|pemohon|pesakit|penerima|beliau|dia|mereka))?(?:[ \\t]{0,6}[:=][ \\t]{0,6}|[ \\t]{1,4}(?:ialah|adalah)[ \\t]{1,4})([0-9]{4,12})(?![./-][A-Za-z0-9])",
+      "flags": "i",
+      "group": 1,
+      "validator": "otp_numeric",
+      "boundary": "labelled_numeric",
+      "confidence": 0.9,
+      "explanation_key": "credential_context_disclosure"
+    },
+    {
+      "rule_id": "credential.authorization_bearer",
+      "category": "credential",
+      "pattern": "Authorization[ \\t]{0,8}:[ \\t]{0,8}Bearer[ \\t]{1,8}([A-Za-z0-9._~+/-]{5,4095}[A-Za-z0-9_~+/-]={0,8})(?=[.,;!?]?(?:[ \\t\\r\\n\"'\\x60)\\]}]|$))",
+      "flags": "i",
+      "group": 1,
+      "validator": "bearer",
+      "boundary": "bearer",
+      "confidence": 0.9
+    },
+    {
+      "rule_id": "credential.label",
+      "category": "credential",
+      "pattern": "(?:password|token|api[_-]?key|secret)[ \\t]*[:=][ \\t]*['\"]?([A-Za-z0-9._@+/=-]{8,128})",
+      "flags": "i",
+      "group": 1,
+      "validator": "credential",
+      "boundary": "credential",
+      "confidence": 0.9
+    },
+    {
+      "rule_id": "credential.api_key",
+      "category": "credential",
+      "pattern": "api[_-]?key[ \\t]*[:=][ \\t]*['\"]?([A-Za-z0-9._@+/=-]{8,128})",
+      "flags": "i",
+      "group": 1,
+      "validator": "credential",
+      "boundary": "credential",
+      "confidence": 0.9,
+      "explanation_key": "api_key_disclosure"
+    },
+    {
+      "rule_id": "credential.password_is",
+      "category": "credential",
+      "pattern": "(?:my[ \\t]{1,32})?password[ \\t]{1,32}is[ \\t]{1,32}(['\"]?)([A-Za-z0-9._@+/=!?#$%&*^~{}|-]{8,128})\\1(?=[ \\t\\r\\n]|$)",
+      "flags": "i",
+      "group": 2,
+      "validator": "credential",
+      "boundary": "credential",
+      "confidence": 0.9
+    },
+    {
+      "category": "phone",
+      "flags": "",
+      "validator": "phone_selected",
+      "boundary": "numeric",
+      "confidence": 0.9,
+      "rule_id": "phone.formatted_national",
+      "pattern": "(?<![+0-9./-])(?:1[ .-])?(?:\\([2-9][0-9]{2}\\)[ ]?|[2-9][0-9]{2}[ .-])[2-9][0-9]{2}[ .-][0-9]{4}(?![0-9/-])",
+      "group": 0
+    },
+    {
+      "category": "phone",
+      "flags": "i",
+      "validator": "phone_selected",
+      "boundary": "numeric",
+      "confidence": 0.9,
+      "rule_id": "phone.selected_international",
+      "pattern": "\\+[1-9][0-9 ()-]{6,24}[0-9]",
+      "group": 0
+    },
+    {
+      "category": "phone",
+      "flags": "i",
+      "validator": "phone_selected",
+      "boundary": "numeric",
+      "confidence": 0.9,
+      "rule_id": "phone.labelled_national",
+      "pattern": "(?:(?:call|ring|reach|contact) (?:the )?(?:(?:public|front|help|service|support) desk|reception|(?:public )?switchboard) (?:at|on) |(?:telefon(?:[ \\t]{1,4}(?:pelanggan|pemohon|pejabat|rumah|bimbit))?|(?:no\\.?|nombor)[ \\t]{1,4}telefon|phone(?:[ _-]?(?:number|no\\.?))?|telephone(?:[ _-]?(?:number|no\\.?))?|mobile(?:[ _-]?(?:number|no\\.?))?|cellphone(?:[ _-]?(?:number|no\\.?))?|cell[ _-](?:number|no\\.?)|tel(?:[ _-]?no\\.?)?|fax|contact[ _-]?(?:number|no\\.?))[ \\t]{0,8}[:=][ \\t]{0,8})([+(]?[0-9][0-9 ()-]{6,24}[0-9])",
+      "group": 1
+    },
+    {
+      "rule_id": "phone.my_landline_context",
+      "category": "phone",
+      "pattern": "(?:(?:telefon|talian) (?:rumah|tetap)(?:nya)?|(?:nombor(?: telefon)?|telefon|talian|no[.]? tel) (?:terus|langsung)|home (?:phone|telephone|number|line)|direct (?:line|number)|landline|(?:unlisted|unpublished|non[ -]public|confidential|private|personal|public|published|official|support|reception|office|enquiries|inquiries|help ?desk|customer service) (?:(?:contact|home|office|phone|telephone|mobile|support|enquiries|inquiries) )?(?:number|phone|telephone|mobile|line)|(?:telefon|talian|nombor(?: telefon)?) (?:peribadi|sulit|rahsia|tidak tersenarai|tidak disenaraikan|awam|rasmi))(?:[ \\t]{1,4}(?:peribadi|beliau|dia|mereka|saya|kami|pelanggan|penyewa|pemohon|pesakit|penjaga|pemilik|pembeli|penumpang|pelajar|rakan (?:sekerja|setugas)|awam|umum|pejabat|number)){0,2}(?:[ \\t]{0,6}[:=][ \\t]{0,6}|[ \\t]{1,4}(?:(?:ialah|adalah|is)[ \\t]{1,4})?)([+(]?[0-9][0-9 ()-]{6,24}[0-9])(?![./-][A-Za-z0-9])",
+      "flags": "i",
+      "group": 1,
+      "validator": "my_landline",
+      "boundary": "labelled_numeric",
+      "confidence": 0.9
+    },
+    {
+      "rule_id": "identity.my_labelled",
+      "category": "identity",
+      "pattern": "(?:kad[ \\t]{1,4}pengenalan|mykad)(?:[ \\t]{0,6}[:=][ \\t]{0,6}|[ \\t]{1,4}(?:(?:ialah|adalah)[ \\t]{1,4})?)((?:[0-9]{6}-[0-9]{2}-[0-9]{4}|[0-9]{12}))(?![./-][A-Za-z0-9])",
+      "flags": "i",
+      "group": 1,
+      "validator": "my_labelled",
+      "boundary": "labelled_numeric",
+      "confidence": 0.85,
+      "explanation_key": "my_identity_disclosure"
+    },
+    {
+      "rule_id": "identity.us_ssn_labelled",
+      "category": "identity",
+      "pattern": "([\\x22\\x27]?)(?:ssn|social[ _-]+security[ _-]+number)\\1(?:[ \\t]{0,8}[:=][ \\t]{0,8}|[ \\t]{1,8})[\\x22\\x27]?([0-9]{3}-[0-9]{2}-[0-9]{4})",
+      "flags": "i",
+      "group": 2,
+      "validator": "us_ssn_labelled",
+      "boundary": "word",
+      "confidence": 0.85,
+      "explanation_key": "us_ssn_disclosure"
+    },
+    {
+      "rule_id": "passport.selected_labelled",
+      "category": "passport",
+      "pattern": "(?:(?:passp(?:ort|rot)|pasport|passport[ _-]{1,8}(?:number|no\\.?|num)|p[ \\t]{1,8}a[ \\t]{1,8}s[ \\t]{1,8}s[ \\t]{1,8}p[ \\t]{1,8}o[ \\t]{1,8}r[ \\t]{1,8}t|p[ \\t]{1,8}a[ \\t]{1,8}s[ \\t]{1,8}s[ \\t]{1,8}p[ \\t]{1,8}o[ \\t]{1,8}r[ \\t]{1,8}t[ \\t]{1,8}n[ \\t]{1,8}u[ \\t]{1,8}m[ \\t]{1,8}b[ \\t]{1,8}e[ \\t]{1,8}r|p[ \\t]{1,8}a[ \\t]{1,8}s[ \\t]{1,8}s[ \\t]{1,8}p[ \\t]{1,8}o[ \\t]{1,8}r[ \\t]{1,8}t[ \\t]{1,8}n[ \\t]{1,8}o)[\"'`]?[ \\t]{0,8}(?::|=|[ \\t]{1,8}(?:is|was)[ \\t]{1,8})[ \\t]{0,8}|passport[ _-]{1,8}(?:number|no\\.?|num)[ \\t]{1,8})[\"'`]?(PG[0-9]{7}|[A-Z][0-9]{7,8}|[0-9]{9})",
+      "flags": "i",
+      "group": 1,
+      "validator": "selected_passport",
+      "boundary": "passport",
+      "confidence": 0.85
+    },
+    {
+      "rule_id": "card.labelled_spacing",
+      "category": "payment_card",
+      "pattern": "(?:(?:credit|debit|payment)[ _-]{1,8}card(?:[ _-]{1,8}(?:number|no\\.?|num))?|card[ _-]{1,8}(?:number|no\\.?|num)|cc(?:[ _-]{1,8}(?:number|no\\.?|num))?|creidt[ _-]{1,8}card|c[ \\t]{1,8}r[ \\t]{1,8}e[ \\t]{1,8}d[ \\t]{1,8}i[ \\t]{1,8}t[ \\t]{1,8}c[ \\t]{1,8}a[ \\t]{1,8}r[ \\t]{1,8}d|d[ \\t]{1,8}e[ \\t]{1,8}b[ \\t]{1,8}i[ \\t]{1,8}t[ \\t]{1,8}c[ \\t]{1,8}a[ \\t]{1,8}r[ \\t]{1,8}d|p[ \\t]{1,8}a[ \\t]{1,8}y[ \\t]{1,8}m[ \\t]{1,8}e[ \\t]{1,8}n[ \\t]{1,8}t[ \\t]{1,8}c[ \\t]{1,8}a[ \\t]{1,8}r[ \\t]{1,8}d|c[ \\t]{1,8}a[ \\t]{1,8}r[ \\t]{1,8}d[ \\t]{1,8}n[ \\t]{1,8}u[ \\t]{1,8}m[ \\t]{1,8}b[ \\t]{1,8}e[ \\t]{1,8}r)[\"'`]?[ \\t]{0,8}(?::|=|[ \\t]{1,8}(?:is|was)[ \\t]{1,8})[ \\t]{0,8}[\"'`]?([0-9](?:[ \\t\\u00a0-]{0,3}[0-9]){12,18})",
+      "flags": "i",
+      "group": 1,
+      "validator": "luhn",
+      "boundary": "labelled_numeric",
+      "confidence": 1.0
+    }
+  ],
+  "phone_formats": {
+    "MY": {
+      "country_code": "60",
+      "national_prefix": "0",
+      "patterns": [
+        "427[01]\\d{4}|(?:3(?:2[0-36-9]|3[0-368]|4[0-278]|5[0-24-8]|6[0-467]|7[1246-9]|8\\d|9[0-57])\\d|4(?:2[0-689]|[3-79]\\d|8[1-35689])|5(?:2[0-589]|[3468]\\d|5[0-489]|7[1-9]|9[23])|6(?:2[2-9]|3[1357-9]|[46]\\d|5[0-6]|7[0-35-9]|85|9[015-8])|7(?:[2579]\\d|3[03-68]|4[0-8]|6[5-9]|8[0-35-9])|8(?:[24][2-8]|3[2-5]|5[2-7]|6[2-589]|7[2-578]|[89][2-9])|9(?:0[57]|13|[25-7]\\d|[3489][0-8]))\\d{5}",
+        "1(?:(?:1888[689]|4400|8(?:47|8[27])[0-4])\\d{4}|9\\d{7,8})|1(?:0(?:[23568]\\d|4[0-6]|7[016-9]|9[0-8])|1(?:[1-5]\\d\\d|6(?:0[5-9]|[1-9]\\d)|7(?:[0-4]\\d|5[0-79]|6[02-4]|8[02-5]))|(?:[26]\\d|[37][1-9]|4[235-9])\\d|5(?:31|9\\d\\d)|8(?:1[23]|[236]\\d|4[06]|5(?:46|[7-9])|7[016-9]|8[01]|9[0-8]))\\d{5}"
+      ],
+      "possible_lengths": [
+        8,
+        9,
+        10
+      ]
+    },
+    "US": {
+      "country_code": "1",
+      "national_prefix": "1",
+      "patterns": [
+        "983[2-57-9]\\d{6}|(?:2(?:0[1-35-9]|1[02-9]|2[03-57-9]|3[1459]|4[08]|5[1-46]|6[0279]|7[02469]|8[13])|3(?:0[1-57-9]|1[02-9]|2[013-79]|3[0-24679]|4[167]|5[0-3]|6[01349]|8[056])|4(?:0[124-9]|1[02-579]|2[3-5]|3[0245]|4[023578]|58|6[349]|7[02589]|8[04])|5(?:0[1-57-9]|1[0235-8]|20|3[0149]|4[01]|5[179]|6[1-47]|7[0-5]|8[0256])|6(?:0[1-35-9]|1[024-9]|2[03689]|3[016]|4[0156]|5[01679]|6[0-279]|78|8[0-269])|7(?:0[1-46-8]|1[2-9]|2[04-8]|3[0-2478]|4[0378]|5[47]|6[02359]|7[0-59]|8[156])|8(?:0[1-68]|1[02-8]|2[0168]|3[0-2589]|4[03578]|5[046-9]|6[02-5]|7[028])|9(?:0[1346-9]|1[02-9]|2[0589]|3[0146-8]|4[01357-9]|5[12469]|7[0-3589]|8[04-69]))[2-9]\\d{6}"
+      ],
+      "possible_lengths": [
+        10
+      ]
+    },
+    "GB": {
+      "country_code": "44",
+      "national_prefix": "0",
+      "patterns": [
+        "(?:1(?:1(?:3(?:[0-58]\\d\\d|73[0-5])|4(?:(?:[0-5]\\d|70)\\d|69[7-9])|(?:(?:5[0-26-9]|[78][0-49])\\d|6(?:[0-4]\\d|5[01]))\\d)|(?:2(?:(?:0[024-9]|2[3-9]|3[3-79]|4[1-689]|[58][02-9]|6[0-47-9]|7[013-9]|9\\d)\\d|1(?:[0-7]\\d|8[0-3]))|(?:3(?:0\\d|1[0-8]|[25][02-9]|3[02-579]|[468][0-46-9]|7[1-35-79]|9[2-578])|4(?:0[03-9]|[137]\\d|[28][02-57-9]|4[02-69]|5[0-8]|[69][0-79])|5(?:0[1-35-9]|[16]\\d|2[024-9]|3[015689]|4[02-9]|5[03-9]|7[0-35-9]|8[0-468]|9[0-57-9])|6(?:0[034689]|1\\d|2[0-35689]|[38][013-9]|4[1-467]|5[0-69]|6[13-9]|7[0-8]|9[0-24578])|7(?:0[0246-9]|2\\d|3[0236-8]|4[03-9]|5[0-46-9]|6[013-9]|7[0-35-9]|8[024-9]|9[02-9])|8(?:0[35-9]|2[1-57-9]|3[02-578]|4[0-578]|5[124-9]|6[2-69]|7\\d|8[02-9]|9[02569])|9(?:0[02-589]|[18]\\d|2[02-689]|3[1-57-9]|4[2-9]|5[0-579]|6[2-47-9]|7[0-24578]|9[2-57]))\\d)\\d)|2(?:0[013478]|3[0189]|4[017]|8[0-46-9]|9[0-2])\\d{3})\\d{4}|1(?:2(?:0(?:46[1-4]|87[2-9])|545[1-79]|76(?:2\\d|3[1-8]|6[1-6])|9(?:7(?:2[0-4]|3[2-5])|8(?:2[2-8]|7[0-47-9]|8[3-5])))|3(?:6(?:38[2-5]|47[23])|8(?:47[04-9]|64[0157-9]))|4(?:044[1-7]|20(?:2[23]|8\\d)|6(?:0(?:30|5[2-57]|6[1-8]|7[2-8])|140)|8(?:052|87[1-3]))|5(?:2(?:4(?:3[2-79]|6\\d)|76\\d)|6(?:26[06-9]|686))|6(?:06(?:4\\d|7[4-79])|295[5-7]|35[34]\\d|47(?:24|61)|59(?:5[08]|6[67]|74)|9(?:55[0-4]|77[23]))|7(?:26(?:6[13-9]|7[0-7])|(?:442|688)\\d|50(?:2[0-3]|[3-68]2|76))|8(?:27[56]\\d|37(?:5[2-5]|8[239])|843[2-58])|9(?:0(?:0(?:6[1-8]|85)|52\\d)|3583|4(?:66[1-8]|9(?:2[01]|81))|63(?:23|3[1-4])|9561))\\d{3}",
+        "7(?:457[0-57-9]|700[01]|911[028])\\d{5}|7(?:[1-3]\\d\\d|4(?:[0-46-9]\\d|5[0-689])|5(?:0[0-8]|[13-9]\\d|2[0-35-9])|7(?:0[1-9]|[1-7]\\d|8[02-9]|9[0-689])|8(?:[014-9]\\d|[23][0-8])|9(?:[024-9]\\d|1[02-9]|3[0-689]))\\d{6}"
+      ],
+      "possible_lengths": [
+        9,
+        10
+      ]
+    }
+  },
+  "phone_metadata_source": "phonenumbers==9.0.42; Apache-2.0; fixed/mobile MY/US/GB, frozen validation patterns",
+  "credential_context": {
+    "anchor_pattern": "([\\x22\\x27]?)(?:passw(?:ord|rod)|pasword|passphrase|passcode|passwd|pwd|api[ _-]?(?:key|token)|(?:access|auth|authentication)[ _-]?token|client[ _-]?secret|secret[ _-]?key)\\1(?:[ \\t]{0,8}[:=]|[ \\t]{1,8}(?:is(?:[ \\t]{1,8}now)?|was(?:[ \\t]{1,8}set[ \\t]{1,8}to)?|set[ \\t]{1,8}to))[ \\t\\r\\n]{0,8}",
+    "min_value_code_points": 6,
+    "max_value_code_points": 256,
+    "quotes": {
+      "\"": "\"",
+      "'": "'",
+      "`": "`",
+      "\u201c": "\u201d",
+      "\u2018": "\u2019"
+    },
+    "token_delimiters": " \t\r\n\"'`\u201c\u201d\u2018\u2019,;",
+    "placeholders": [
+      "changeme",
+      "password",
+      "example",
+      "your_password",
+      "your_api_key",
+      "redacted",
+      "null",
+      "undefined",
+      "not set",
+      "not provided",
+      "required",
+      "optional",
+      "unknown",
+      "missing",
+      "important",
+      "secure",
+      "changed",
+      "expired",
+      "provided",
+      "none",
+      "unavailable",
+      "removed",
+      "not disclosed",
+      "not available",
+      "not configured",
+      "not assigned",
+      "enter the code here",
+      "your-password",
+      "your-key",
+      "your-token",
+      "your-code",
+      "your secret",
+      "not applicable"
+    ],
+    "family_version": 1,
+    "max_label_tokens": 4,
+    "max_label_code_points": 64,
+    "fuzzy_min_label_letters": 6,
+    "max_fuzzy_comparisons": 100000,
+    "max_connector_code_points": 96,
+    "context_code_points": 96,
+    "max_quoted_line_breaks": 2,
+    "labelled_copy": "(?:^|[\\r\\n])[ \\t]{0,6}(?:copy|duplicate|salinan)[ \\t]{0,4}[:=][ \\t]{0,6}([a-zA-Z0-9_!@#$%&*+./?=~-]{6,256}?)(?=[.!?]?[ \\t]*(?:[\\r\\n]|$))",
+    "repeat_token": "(?:^|[ \\t\\r\\n\\u00a0:=(,;\\x22\\x27\\x60\\u2018\\u201c])([a-zA-Z0-9_!@#$%&*+./?=~-]{8,256}?)(?=[.,;!?]?(?:[ \\t\\r\\n\\u00a0)\\x22\\x27\\x60\\u2019\\u201d]|$))",
+    "quoted_lead": "([\"'\\x60\\u201c\\u2018])(?:[A-Za-z]{1,20}[ \\t]{1,4}){1,6}$",
+    "disclosure_connector": "^(?:(?:\\*{2}[ \\t]{0,4}[:=]|[:=]\\*{2}|[ \\t]{0,4}\\((?:temporary|new|current|old|sementara)\\)[ \\t]{0,4}[:=]|[ \\t]{0,4}(?:->|=>|\\u2192))[ \\t\\u00a0]{0,8}|[\"'\\x60]?(?:[ \\t]{1,8}(?:(?:baharu|baru|sementara|lama|semasa|terkini|milik|untuk|for|of|from|on|yang|diberi|saya|anda|kami|dia|beliau|mereka|pelanggan|customer|client|user|pengguna|portal|akaun|login|ini|my|your|the|our)\\b[ \\t]{1,8}){0,5}(?:is(?:[ \\t]+(?:now|set to))?|was(?:[ \\t]+set to)?|ialah|adalah|yakni|sekarang|set to|has been set to)\\b[ \\t]{0,8}[:=\\uff1a]?|(?:[ \\t]{1,8}(?:baharu|baru|sementara|lama|semasa|terkini|milik|untuk|saya|anda|kami|dia|beliau|mereka|pelanggan|customer|client|user|pengguna|portal|akaun|login|ini)\\b){0,5}[ \\t]{0,8}[:=\\uff1a])[ \\t\\r\\n\\u00a0\\u202f]{0,8})",
+    "bare_connector": "^(?:[ \\t]{1,8}(?:[-\\u2013\\u2014][ \\t]{1,8})?|[ \\t]{1,8}(?:lama|baru|baharu|saya|dia|anda|beliau|pelanggan|sementara)[ \\t]{1,8})(?=[\"'\\x60\\u201c\\u2018]|[^ \\t\\r\\n,;]{0,48}[0-9])",
+    "grouped_code": "^(?:[0-9]{2,4}(?:(?:[ \\t\\u00a0\\u2009\\u202f]{1,3}|[\\u2010\\u2011\\u200b\\u00b7-])[0-9]{2,4}){1,5}|[0-9](?:(?:[ \\t\\u00a0\\u2009\\u202f]{1,3}|[\\u2010\\u2011\\u200b\\u00b7-])[0-9]){3,11})(?!(?:[ \\t\\u00a0\\u2009\\u202f]{1,3}|[\\u2010\\u2011\\u200b\\u00b7-])[0-9])(?=[.!?)]?(?:[ \\t\\r\\n,;\\u201d\\x22\\x27]|$))",
+    "auth_code_link": "^[ \\t]{1,6}(?:to|for|untuk|bagi)[ \\t]{1,6}(?:(?:(?:verify|confirm|validate|authenticate|sahkan|mengesahkan|pengesahan) (?:the |my |your |our )?(?:account|identity|device|email|akaun|identiti|peranti|emel|log[ -]?in|sign[ -]?in|log masuk))|(?:sign[ -]?in|log[ -]?in|logging in|signing in|log masuk|masuk akaun|authentication|verification))(?: (?:saya|anda|kami|ini))?(?:(?:[ \\t]{1,6}(?:is|was|ialah|adalah))?[ \\t]{0,6}[:=\\uff1a\\u2013\\u2014-][ \\t\\r\\n]{0,8}|(?:[ \\t]{1,6}(?:is|was|ialah|adalah))?[ \\t]{1,6}(?=[0-9\"'\\u201c]))",
+    "other_code": "\\b(?:error|source|discount|coupon|voucher|order|tracking|meeting|room|promo|product|item|postal|ralat|diskaun|baucar|pesanan|penjejakan)\\s+$",
+    "blank_field": "^(?:customer|client|account|company|name|contact|pelanggan|nama|akaun|syarikat)[ \\t]{0,6}[:=][ \\t]{0,8}\\r?\\n[ \\t]{0,8}[a-z][a-z _-]{1,30}[:=](?=[ \\t\\r\\n]|$)",
+    "annotation_field": "^(?:reminder(?: for (?:me|myself|you))?|(?:backup |extra |second )?copy|notes?|memo|salinan(?: kedua)?|peringatan|catatan|nota)[ \\t]{0,6}[:=](?=[ \\t])",
+    "next_field": "^(?:(?:customer|client|account|user|contact|order|ticket|case|company|buyer|nama|emel|telefon|nombor|rujukan|akaun|syarikat|alamat)(?:[ \\t]+(?:id|name|number|no|phone|email|e-mail|mobile|reference|ref|account|pelanggan|akaun|telefon|pembeli|pengguna|rumah|peribadi)){1,3}|(?:status(?=[:=][ \t]+[^ \t\r\n])|phone|mobile|telefon|emel|company|organisation|organization|address|alamat|syarikat|password|passcode|api[ _-]?key|access[ _-]?token|client[ _-]?secret|token|kata laluan|otp|pin|kod pengesahan))[ \\t]{0,8}[:=](?=[ \\t\\r\\n]|$)",
+    "field_separator": "^[,;&][A-Za-z][A-Za-z0-9_.-]{0,31}[:=]",
+    "prose": "^(?:(?:please|kindly)[ \\t]+(?:call|contact|check|reset|change|enter|provide|update|use)|(?:needed|required|necessary|mandatory|optional|available|unavailable|disabled|enabled|incorrect|invalid|forgotten|expired|encrypted|protected|hidden|missing|unknown|removed|unchanged|changed|updated|secure|strong|working|blocked|locked|wrong|not set|not provided|not available|not working|tidak sah|diperlukan|dirahsiakan)(?=[.!?]?(?:[ \\t\\r\\n,;]|$)))\\b",
+    "list_separator": "^(?:[ \\t]{0,4}[,;][ \\t]{1,4}(?:(?:and|or|dan|atau)[ \\t]{1,4})?|[ \\t]{1,4}(?:and|or|dan|atau)[ \\t]{1,4}|[ \\t]{0,4}[\\r\\n]{1,2}[ \\t]{0,8}[-*\\u2022][ \\t]{1,4})",
+    "list_bullet": "^[-*\\u2022][ \\t]{1,4}(?=[A-Za-z0-9])",
+    "empty_assignment": "^(?:[A-Za-z][A-Za-z0-9_]{1,32}=(?=[ \\t\\r\\n]|$)|[A-Z][A-Z0-9_]{2,32}=[0-9]{1,5}(?=[ \\t\\r\\n]|$))",
+    "next_assignment": "^(?:[A-Za-z][A-Za-z0-9_ -]{0,36}[:=]|[^ \\t\\r\\n@]+@[^ \\t\\r\\n@]+\\.[A-Za-z]{2,})",
+    "named_cookie": "\\b(?:set-)?cookie[ \\t]*:[ \\t]*$",
+    "connector_pattern": "^[\"'`]?[ \\t]{0,8}(?:(?:[ \\t]{1,8}(?:for|on|from|I|we)[ \\t]{1,8}[A-Za-z0-9 _-]{1,48}?)?[ \\t]{0,8}(?::|=|\\bis(?:[ \\t]{1,8}now)?\\b|\\bwas(?:[ \\t]{1,8}set[ \\t]{1,8}to)?\\b|\\bset[ \\t]{1,8}to\\b)|;[ \\t]{0,8}(?:it|the[ \\t]{1,8}value)[ \\t]{1,8}(?:is|was)\\b)[ \\t\\r\\n]{0,8}",
+    "reverse_action_pattern": "\\b(?:use|enter|submit)[ \\t]{1,8}",
+    "reverse_link_pattern": "[ \\t]{1,8}as[ \\t]{1,8}(?:(?:the|my|our|your)[ \\t]{1,8})?",
+    "ambiguous_labels": [
+      "pass",
+      "pin",
+      "code",
+      "key",
+      "token",
+      "secret"
+    ],
+    "authentication_context_pattern": "\\b(?:login|sign[ _-]?in|authenticator|authentication|account|portal|keypad|bank|2fa|mfa)\\b",
+    "ambiguity_denials": {
+      "pass": "\\b(?:boarding|parking|museum|tour|match|backstage|exam|mark|transit|bus|train|ticket|visitor)\\b",
+      "pin": "\\b(?:map|circuit|hardware|gpio|badge|board|issue)\\b",
+      "code": "\\b(?:discount|coupon|order|tracking|room|source|error|meeting|dress|webinar|parcel|workshop)\\b",
+      "token": "\\b(?:parser|grammar|build|syntax|symbol|tokenizer)\\b",
+      "key": "\\b(?:house|keyboard|shortcut|piano|door)\\b",
+      "secret": "\\b(?:santa|ingredient|recipe)\\b"
+    },
+    "families": {
+      "password": {
+        "labels": [
+          "password",
+          "passphrase",
+          "passcode",
+          "passwd",
+          "pwd",
+          "pswd",
+          "pass",
+          "login password",
+          "account password",
+          "login pass",
+          "sign in password",
+          "kata laluan"
+        ],
+        "min_length": 6,
+        "max_length": 256,
+        "value_kind": "password"
+      },
+      "one_time_code": {
+        "labels": [
+          "OTP",
+          "TOTP",
+          "HOTP",
+          "one time password",
+          "one time code",
+          "one time passcode",
+          "verification code",
+          "authentication code",
+          "authenticator code",
+          "auth code",
+          "security code",
+          "login code",
+          "sign in code",
+          "2FA code",
+          "MFA code",
+          "two factor code",
+          "SMS code",
+          "email code",
+          "code"
+        ],
+        "min_length": 4,
+        "max_length": 12,
+        "value_kind": "code"
+      },
+      "pin": {
+        "labels": [
+          "PIN",
+          "personal identification number",
+          "security PIN",
+          "login PIN",
+          "card PIN",
+          "access PIN",
+          "account PIN",
+          "bank PIN"
+        ],
+        "min_length": 4,
+        "max_length": 8,
+        "value_kind": "numeric"
+      },
+      "access_secret": {
+        "labels": [
+          "API key",
+          "API token",
+          "API secret",
+          "access token",
+          "refresh token",
+          "session token",
+          "integration credential",
+          "client secret",
+          "auth token",
+          "authentication token",
+          "bearer token",
+          "secret key",
+          "access key",
+          "token",
+          "secret",
+          "key"
+        ],
+        "min_length": 6,
+        "max_length": 256,
+        "value_kind": "token"
+      },
+      "recovery_code": {
+        "labels": [
+          "backup code",
+          "recovery code",
+          "account recovery code",
+          "2FA backup code",
+          "recovery key",
+          "backup login code",
+          "backup key",
+          "emergency code"
+        ],
+        "min_length": 6,
+        "max_length": 128,
+        "value_kind": "recovery"
+      }
+    },
+    "value_whitespace_code_points": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      28,
+      29,
+      30,
+      31,
+      32,
+      133,
+      160,
+      5760,
+      8192,
+      8193,
+      8194,
+      8195,
+      8196,
+      8197,
+      8198,
+      8199,
+      8200,
+      8201,
+      8202,
+      8232,
+      8233,
+      8239,
+      8287,
+      12288
+    ],
+    "quote_delimiters": "\"'`\u201c\u201d\u2018\u2019",
+    "bare_label_value_overrides": {
+      "token": {
+        "min_length": 8,
+        "max_length": 128,
+        "require_ascii_letter_digit": true
+      },
+      "secret": {
+        "min_length": 8,
+        "max_length": 128,
+        "require_ascii_letter_digit": true
+      }
+    },
+    "fuzzy_label_exclusions": [
+      "security mode",
+      "recovery mode",
+      "access mode",
+      "authentication mode",
+      "login mode",
+      "verification mode",
+      "authenticator mode"
+    ],
+    "short_numeric_password": {
+      "min_length": 4,
+      "aliases": ["pass", "loginpass", "pwd", "pswd", "passwd", "katalaluan"],
+      "unquoted_tail_denial": "^[ \\t]{1,32}(?:[0-9]|(?:digits?|characters?|letters?|bytes?|bits?|words?)\\b)"
+    },
+    "natural_password_non_values": [
+      "ordinary",
+      "correct",
+      "incorrect",
+      "invalid",
+      "valid",
+      "strong",
+      "weak",
+      "private",
+      "confidential",
+      "protected",
+      "encrypted",
+      "reset",
+      "updated",
+      "working",
+      "forgotten",
+      "unchanged",
+      "different",
+      "incorrectly",
+      "sensitive",
+      "mandatory"
+    ]
+  },
+  "reference_pack": {
+    "version": 1,
+    "lexicon_entries_read": 749780,
+    "lexicon_sha256": "296fd9e9a9028a564f8bbd98d6bd2ac906a7afd69fa91c48ad7efe54ca6b2aa2",
+    "training_rows": {
+      "gretel-pii-masking-en-v1": {
+        "rows_read": 50000,
+        "english_training_rows": 50000
+      },
+      "synthetic_pii_finance_multilingual": {
+        "rows_read": 50346,
+        "english_training_rows": 25948
+      }
+    },
+    "label_support": {
+      "passport": {
+        "passport": 9,
+        "passport number": 322,
+        "passport no": 7,
+        "passport num": 0
+      },
+      "payment_card": {
+        "credit card": 433,
+        "credit card number": 1953,
+        "debit card": 0,
+        "debit card number": 0,
+        "payment card": 0,
+        "payment card number": 0,
+        "card number": 2112
+      },
+      "phone": {
+        "phone": 2191,
+        "phone number": 1218,
+        "telephone": 80,
+        "telephone number": 106,
+        "mobile number": 4,
+        "contact number": 361,
+        "emergency phone number": 83,
+        "emergency telephone number": 67,
+        "fax": 13
+      },
+      "identity": {
+        "social security number": 2693,
+        "social security": 0
+      },
+      "credential": {
+        "temporary password": 5,
+        "new password": 7,
+        "private key": 4
+      }
+    },
+    "dictionary_collisions": [
+      "card umber",
+      "contac number",
+      "contact umber",
+      "credit card umber",
+      "emergency hone number",
+      "emergency phon number",
+      "emergency phone umber",
+      "emergency pone number",
+      "emergency telephone umber",
+      "hone",
+      "hone number",
+      "mobil number",
+      "mobile umber",
+      "moble number",
+      "moile number",
+      "passport umber",
+      "phon",
+      "phon number",
+      "phone umber",
+      "pone",
+      "pone number",
+      "social security umber",
+      "telephone umber"
+    ],
+    "rules": [
+      {
+        "validator": "selected_passport",
+        "boundary": "passport",
+        "confidence": 0.85,
+        "rule_id": "passport.reference_pack",
+        "category": "passport",
+        "flags": "i",
+        "group": 1,
+        "pattern": "(?:(?:p[ \\t]{1,3}a[ \\t]{1,3}s[ \\t]{1,3}s[ \\t]{1,3}p[ \\t]{1,3}o[ \\t]{1,3}r[ \\t]{1,3}t[ \\t]{1,3}n[ \\t]{1,3}u[ \\t]{1,3}m[ \\t]{1,3}b[ \\t]{1,3}e[ \\t]{1,3}r|p[ \\t]{1,3}a[ \\t]{1,3}s[ \\t]{1,3}s[ \\t]{1,3}p[ \\t]{1,3}o[ \\t]{1,3}r[ \\t]{1,3}t[ \\t]{1,3}n[ \\t]{1,3}o|p[ \\t]{1,3}a[ \\t]{1,3}s[ \\t]{1,3}s[ \\t]{1,3}p[ \\t]{1,3}o[ \\t]{1,3}r[ \\t]{1,3}t|paassport[ _\\t-]{1,8}number|passpoort[ _\\t-]{1,8}number|passporrt[ _\\t-]{1,8}number|passport[ _\\t-]{1,8}nnumber|passport[ _\\t-]{1,8}numbber|passport[ _\\t-]{1,8}numbeer|passport[ _\\t-]{1,8}numberr|passport[ _\\t-]{1,8}nummber|passport[ _\\t-]{1,8}nuumber|passportt[ _\\t-]{1,8}number|passpport[ _\\t-]{1,8}number|passsport[ _\\t-]{1,8}number|ppassport[ _\\t-]{1,8}number|apssport[ _\\t-]{1,8}number|paspsort[ _\\t-]{1,8}number|passoprt[ _\\t-]{1,8}number|passport[ _\\t-]{1,8}nmuber|passport[ _\\t-]{1,8}nubmer|passport[ _\\t-]{1,8}number|passport[ _\\t-]{1,8}numbre|passport[ _\\t-]{1,8}numebr|passport[ _\\t-]{1,8}unmber|passpotr[ _\\t-]{1,8}number|passprot[ _\\t-]{1,8}number|psasport[ _\\t-]{1,8}number|assport[ _\\t-]{1,8}number|pasport[ _\\t-]{1,8}number|passort[ _\\t-]{1,8}number|passpor[ _\\t-]{1,8}number|passport[ _\\t-]{1,8}nmber|passport[ _\\t-]{1,8}nuber|passport[ _\\t-]{1,8}numbe|passport[ _\\t-]{1,8}numbr|passport[ _\\t-]{1,8}numer|passpot[ _\\t-]{1,8}number|passprt[ _\\t-]{1,8}number|pssport[ _\\t-]{1,8}number|paassport[ _\\t-]{1,8}no|passpoort[ _\\t-]{1,8}no|passporrt[ _\\t-]{1,8}no|passportt[ _\\t-]{1,8}no|passpport[ _\\t-]{1,8}no|passsport[ _\\t-]{1,8}no|ppassport[ _\\t-]{1,8}no|apssport[ _\\t-]{1,8}no|paspsort[ _\\t-]{1,8}no|passoprt[ _\\t-]{1,8}no|passport[ _\\t-]{1,8}no|passpotr[ _\\t-]{1,8}no|passprot[ _\\t-]{1,8}no|psasport[ _\\t-]{1,8}no|assport[ _\\t-]{1,8}no|pasport[ _\\t-]{1,8}no|passort[ _\\t-]{1,8}no|passpor[ _\\t-]{1,8}no|passpot[ _\\t-]{1,8}no|passprt[ _\\t-]{1,8}no|pssport[ _\\t-]{1,8}no|ppt[ _\\t-]{1,8}no|paassport|passpoort|passporrt|passportt|passpport|passsport|ppassport|apssport|paspsort|passoprt|passport|passpotr|passprot|psasport|assport|pasport|passort|passpor|passpot|passprt|pssport)\\.?(?:\"|\\x27|`|\\*\\*)?[ \\t]{0,8}(?:[:=#][ \\t\\r\\n]{0,8}|[ \\t]{1,8}(?:is|was|is[ \\t]{1,8}listed[ \\t]{1,8}as)[ \\t]{1,8})|(?:passport[ _\\t-]{1,8}number|passport[ _\\t-]{1,8}no)[ \\t]{1,8})(?:\"|\\x27|`|\\*\\*)?(PG[0-9]{7}|[A-Z][0-9]{7,8}|[0-9]{9})"
+      },
+      {
+        "validator": "selected_passport",
+        "boundary": "passport",
+        "confidence": 0.85,
+        "rule_id": "passport.qualified_numeric",
+        "category": "passport",
+        "flags": "i",
+        "group": 1,
+        "pattern": "(?:p[ \\t]{1,3}a[ \\t]{1,3}s[ \\t]{1,3}s[ \\t]{1,3}p[ \\t]{1,3}o[ \\t]{1,3}r[ \\t]{1,3}t[ \\t]{1,3}n[ \\t]{1,3}u[ \\t]{1,3}m[ \\t]{1,3}b[ \\t]{1,3}e[ \\t]{1,3}r|p[ \\t]{1,3}a[ \\t]{1,3}s[ \\t]{1,3}s[ \\t]{1,3}p[ \\t]{1,3}o[ \\t]{1,3}r[ \\t]{1,3}t[ \\t]{1,3}n[ \\t]{1,3}o|paassport[ _\\t-]{1,8}number|passpoort[ _\\t-]{1,8}number|passporrt[ _\\t-]{1,8}number|passport[ _\\t-]{1,8}nnumber|passport[ _\\t-]{1,8}numbber|passport[ _\\t-]{1,8}numbeer|passport[ _\\t-]{1,8}numberr|passport[ _\\t-]{1,8}nummber|passport[ _\\t-]{1,8}nuumber|passportt[ _\\t-]{1,8}number|passpport[ _\\t-]{1,8}number|passsport[ _\\t-]{1,8}number|ppassport[ _\\t-]{1,8}number|apssport[ _\\t-]{1,8}number|paspsort[ _\\t-]{1,8}number|passoprt[ _\\t-]{1,8}number|passport[ _\\t-]{1,8}nmuber|passport[ _\\t-]{1,8}nubmer|passport[ _\\t-]{1,8}number|passport[ _\\t-]{1,8}numbre|passport[ _\\t-]{1,8}numebr|passport[ _\\t-]{1,8}unmber|passpotr[ _\\t-]{1,8}number|passprot[ _\\t-]{1,8}number|psasport[ _\\t-]{1,8}number|assport[ _\\t-]{1,8}number|pasport[ _\\t-]{1,8}number|passort[ _\\t-]{1,8}number|passpor[ _\\t-]{1,8}number|passport[ _\\t-]{1,8}nmber|passport[ _\\t-]{1,8}nuber|passport[ _\\t-]{1,8}numbe|passport[ _\\t-]{1,8}numbr|passport[ _\\t-]{1,8}numer|passpot[ _\\t-]{1,8}number|passprt[ _\\t-]{1,8}number|pssport[ _\\t-]{1,8}number|paassport[ _\\t-]{1,8}no|passpoort[ _\\t-]{1,8}no|passporrt[ _\\t-]{1,8}no|passportt[ _\\t-]{1,8}no|passpport[ _\\t-]{1,8}no|passsport[ _\\t-]{1,8}no|ppassport[ _\\t-]{1,8}no|apssport[ _\\t-]{1,8}no|paspsort[ _\\t-]{1,8}no|passoprt[ _\\t-]{1,8}no|passport[ _\\t-]{1,8}no|passpotr[ _\\t-]{1,8}no|passprot[ _\\t-]{1,8}no|psasport[ _\\t-]{1,8}no|assport[ _\\t-]{1,8}no|pasport[ _\\t-]{1,8}no|passort[ _\\t-]{1,8}no|passpor[ _\\t-]{1,8}no|passpot[ _\\t-]{1,8}no|passprt[ _\\t-]{1,8}no|pssport[ _\\t-]{1,8}no)\\.?(?:\"|\\x27|`|\\*\\*)?[ \\t]{0,8}(?:[:=#][ \\t\\r\\n]{0,8}|[ \\t]{1,8}(?:is|was|is[ \\t]{1,8}listed[ \\t]{1,8}as)[ \\t]{1,8})(?:\"|\\x27|`|\\*\\*)?([0-9]{6,8})"
+      },
+      {
+        "validator": "luhn",
+        "boundary": "labelled_numeric",
+        "confidence": 1.0,
+        "rule_id": "payment_card.reference_pack",
+        "category": "payment_card",
+        "flags": "i",
+        "group": 1,
+        "pattern": "(?:(?:c[ \\t]{1,3}r[ \\t]{1,3}e[ \\t]{1,3}d[ \\t]{1,3}i[ \\t]{1,3}t[ \\t]{1,3}c[ \\t]{1,3}a[ \\t]{1,3}r[ \\t]{1,3}d[ \\t]{1,3}n[ \\t]{1,3}u[ \\t]{1,3}m[ \\t]{1,3}b[ \\t]{1,3}e[ \\t]{1,3}r|c[ \\t]{1,3}a[ \\t]{1,3}r[ \\t]{1,3}d[ \\t]{1,3}n[ \\t]{1,3}u[ \\t]{1,3}m[ \\t]{1,3}b[ \\t]{1,3}e[ \\t]{1,3}r|c[ \\t]{1,3}r[ \\t]{1,3}e[ \\t]{1,3}d[ \\t]{1,3}i[ \\t]{1,3}t[ \\t]{1,3}c[ \\t]{1,3}a[ \\t]{1,3}r[ \\t]{1,3}d|ccredit[ _\\t-]{1,8}card[ _\\t-]{1,8}number|creddit[ _\\t-]{1,8}card[ _\\t-]{1,8}number|crediit[ _\\t-]{1,8}card[ _\\t-]{1,8}number|credit[ _\\t-]{1,8}card[ _\\t-]{1,8}nnumber|credit[ _\\t-]{1,8}card[ _\\t-]{1,8}numbber|credit[ _\\t-]{1,8}card[ _\\t-]{1,8}numbeer|credit[ _\\t-]{1,8}card[ _\\t-]{1,8}numberr|credit[ _\\t-]{1,8}card[ _\\t-]{1,8}nummber|credit[ _\\t-]{1,8}card[ _\\t-]{1,8}nuumber|creditt[ _\\t-]{1,8}card[ _\\t-]{1,8}number|creedit[ _\\t-]{1,8}card[ _\\t-]{1,8}number|crredit[ _\\t-]{1,8}card[ _\\t-]{1,8}number|cerdit[ _\\t-]{1,8}card[ _\\t-]{1,8}number|crdeit[ _\\t-]{1,8}card[ _\\t-]{1,8}number|credit[ _\\t-]{1,8}card[ _\\t-]{1,8}nmuber|credit[ _\\t-]{1,8}card[ _\\t-]{1,8}nubmer|credit[ _\\t-]{1,8}card[ _\\t-]{1,8}number|credit[ _\\t-]{1,8}card[ _\\t-]{1,8}numbre|credit[ _\\t-]{1,8}card[ _\\t-]{1,8}numebr|credit[ _\\t-]{1,8}card[ _\\t-]{1,8}unmber|credti[ _\\t-]{1,8}card[ _\\t-]{1,8}number|creidt[ _\\t-]{1,8}card[ _\\t-]{1,8}number|rcedit[ _\\t-]{1,8}card[ _\\t-]{1,8}number|cedit[ _\\t-]{1,8}card[ _\\t-]{1,8}number|crdit[ _\\t-]{1,8}card[ _\\t-]{1,8}number|credi[ _\\t-]{1,8}card[ _\\t-]{1,8}number|credit[ _\\t-]{1,8}card[ _\\t-]{1,8}nmber|credit[ _\\t-]{1,8}card[ _\\t-]{1,8}nuber|credit[ _\\t-]{1,8}card[ _\\t-]{1,8}numbe|credit[ _\\t-]{1,8}card[ _\\t-]{1,8}numbr|credit[ _\\t-]{1,8}card[ _\\t-]{1,8}numer|credt[ _\\t-]{1,8}card[ _\\t-]{1,8}number|creit[ _\\t-]{1,8}card[ _\\t-]{1,8}number|redit[ _\\t-]{1,8}card[ _\\t-]{1,8}number|card[ _\\t-]{1,8}nnumber|card[ _\\t-]{1,8}numbber|card[ _\\t-]{1,8}numbeer|card[ _\\t-]{1,8}numberr|card[ _\\t-]{1,8}nummber|card[ _\\t-]{1,8}nuumber|ccredit[ _\\t-]{1,8}card|creddit[ _\\t-]{1,8}card|crediit[ _\\t-]{1,8}card|creditt[ _\\t-]{1,8}card|creedit[ _\\t-]{1,8}card|crredit[ _\\t-]{1,8}card|card[ _\\t-]{1,8}nmuber|card[ _\\t-]{1,8}nubmer|card[ _\\t-]{1,8}number|card[ _\\t-]{1,8}numbre|card[ _\\t-]{1,8}numebr|card[ _\\t-]{1,8}unmber|cerdit[ _\\t-]{1,8}card|crdeit[ _\\t-]{1,8}card|credit[ _\\t-]{1,8}card|credti[ _\\t-]{1,8}card|creidt[ _\\t-]{1,8}card|rcedit[ _\\t-]{1,8}card|card[ _\\t-]{1,8}nmber|card[ _\\t-]{1,8}nuber|card[ _\\t-]{1,8}numbe|card[ _\\t-]{1,8}numbr|card[ _\\t-]{1,8}numer|cedit[ _\\t-]{1,8}card|crdit[ _\\t-]{1,8}card|credi[ _\\t-]{1,8}card|credt[ _\\t-]{1,8}card|creit[ _\\t-]{1,8}card|redit[ _\\t-]{1,8}card|cc[ _\\t-]{1,8}number|card[ _\\t-]{1,8}no|cc[ _\\t-]{1,8}no|cc)\\.?(?:\"|\\x27|`|\\*\\*)?[ \\t]{0,8}(?:[:=#][ \\t\\r\\n]{0,8}|[ \\t]{1,8}(?:is|was|is[ \\t]{1,8}listed[ \\t]{1,8}as)[ \\t]{1,8})|(?:credit[ _\\t-]{1,8}card[ _\\t-]{1,8}number|card[ _\\t-]{1,8}number)[ \\t]{1,8})(?:\"|\\x27|`|\\*\\*)?([0-9](?:[ \\t\\u00a0-]{0,3}[0-9]){12,18})"
+      },
+      {
+        "validator": "phone_selected",
+        "boundary": "numeric",
+        "confidence": 0.9,
+        "rule_id": "phone.reference_pack",
+        "category": "phone",
+        "flags": "i",
+        "group": 1,
+        "pattern": "(?:(?:e[ \\t]{1,3}m[ \\t]{1,3}e[ \\t]{1,3}r[ \\t]{1,3}g[ \\t]{1,3}e[ \\t]{1,3}n[ \\t]{1,3}c[ \\t]{1,3}y[ \\t]{1,3}t[ \\t]{1,3}e[ \\t]{1,3}l[ \\t]{1,3}e[ \\t]{1,3}p[ \\t]{1,3}h[ \\t]{1,3}o[ \\t]{1,3}n[ \\t]{1,3}e[ \\t]{1,3}n[ \\t]{1,3}u[ \\t]{1,3}m[ \\t]{1,3}b[ \\t]{1,3}e[ \\t]{1,3}r|e[ \\t]{1,3}m[ \\t]{1,3}e[ \\t]{1,3}r[ \\t]{1,3}g[ \\t]{1,3}e[ \\t]{1,3}n[ \\t]{1,3}c[ \\t]{1,3}y[ \\t]{1,3}p[ \\t]{1,3}h[ \\t]{1,3}o[ \\t]{1,3}n[ \\t]{1,3}e[ \\t]{1,3}n[ \\t]{1,3}u[ \\t]{1,3}m[ \\t]{1,3}b[ \\t]{1,3}e[ \\t]{1,3}r|t[ \\t]{1,3}e[ \\t]{1,3}l[ \\t]{1,3}e[ \\t]{1,3}p[ \\t]{1,3}h[ \\t]{1,3}o[ \\t]{1,3}n[ \\t]{1,3}e[ \\t]{1,3}n[ \\t]{1,3}u[ \\t]{1,3}m[ \\t]{1,3}b[ \\t]{1,3}e[ \\t]{1,3}r|c[ \\t]{1,3}o[ \\t]{1,3}n[ \\t]{1,3}t[ \\t]{1,3}a[ \\t]{1,3}c[ \\t]{1,3}t[ \\t]{1,3}n[ \\t]{1,3}u[ \\t]{1,3}m[ \\t]{1,3}b[ \\t]{1,3}e[ \\t]{1,3}r|m[ \\t]{1,3}o[ \\t]{1,3}b[ \\t]{1,3}i[ \\t]{1,3}l[ \\t]{1,3}e[ \\t]{1,3}n[ \\t]{1,3}u[ \\t]{1,3}m[ \\t]{1,3}b[ \\t]{1,3}e[ \\t]{1,3}r|p[ \\t]{1,3}h[ \\t]{1,3}o[ \\t]{1,3}n[ \\t]{1,3}e[ \\t]{1,3}n[ \\t]{1,3}u[ \\t]{1,3}m[ \\t]{1,3}b[ \\t]{1,3}e[ \\t]{1,3}r|t[ \\t]{1,3}e[ \\t]{1,3}l[ \\t]{1,3}e[ \\t]{1,3}p[ \\t]{1,3}h[ \\t]{1,3}o[ \\t]{1,3}n[ \\t]{1,3}e|eemergency[ _\\t-]{1,8}telephone[ _\\t-]{1,8}number|emeergency[ _\\t-]{1,8}telephone[ _\\t-]{1,8}number|emergeency[ _\\t-]{1,8}telephone[ _\\t-]{1,8}number|emergenccy[ _\\t-]{1,8}telephone[ _\\t-]{1,8}number|emergency[ _\\t-]{1,8}teelephone[ _\\t-]{1,8}number|emergency[ _\\t-]{1,8}teleephone[ _\\t-]{1,8}number|emergency[ _\\t-]{1,8}telephhone[ _\\t-]{1,8}number|emergency[ _\\t-]{1,8}telephone[ _\\t-]{1,8}nnumber|emergency[ _\\t-]{1,8}telephone[ _\\t-]{1,8}numbber|emergency[ _\\t-]{1,8}telephone[ _\\t-]{1,8}numbeer|emergency[ _\\t-]{1,8}telephone[ _\\t-]{1,8}numberr|emergency[ _\\t-]{1,8}telephone[ _\\t-]{1,8}nummber|emergency[ _\\t-]{1,8}telephone[ _\\t-]{1,8}nuumber|emergency[ _\\t-]{1,8}telephonee[ _\\t-]{1,8}number|emergency[ _\\t-]{1,8}telephonne[ _\\t-]{1,8}number|emergency[ _\\t-]{1,8}telephoone[ _\\t-]{1,8}number|emergency[ _\\t-]{1,8}telepphone[ _\\t-]{1,8}number|emergency[ _\\t-]{1,8}tellephone[ _\\t-]{1,8}number|emergency[ _\\t-]{1,8}ttelephone[ _\\t-]{1,8}number|emergencyy[ _\\t-]{1,8}telephone[ _\\t-]{1,8}number|emergenncy[ _\\t-]{1,8}telephone[ _\\t-]{1,8}number|emerggency[ _\\t-]{1,8}telephone[ _\\t-]{1,8}number|emerrgency[ _\\t-]{1,8}telephone[ _\\t-]{1,8}number|emmergency[ _\\t-]{1,8}telephone[ _\\t-]{1,8}number|eemrgency[ _\\t-]{1,8}telephone[ _\\t-]{1,8}number|emegrency[ _\\t-]{1,8}telephone[ _\\t-]{1,8}number|emeregncy[ _\\t-]{1,8}telephone[ _\\t-]{1,8}number|emergecny[ _\\t-]{1,8}telephone[ _\\t-]{1,8}number|emergency[ _\\t-]{1,8}etlephone[ _\\t-]{1,8}number|emergency[ _\\t-]{1,8}teelphone[ _\\t-]{1,8}number|emergency[ _\\t-]{1,8}telehpone[ _\\t-]{1,8}number|emergency[ _\\t-]{1,8}telephnoe[ _\\t-]{1,8}number|emergency[ _\\t-]{1,8}telephoen[ _\\t-]{1,8}number|emergency[ _\\t-]{1,8}telephone[ _\\t-]{1,8}nmuber|emergency[ _\\t-]{1,8}telephone[ _\\t-]{1,8}nubmer|emergency[ _\\t-]{1,8}telephone[ _\\t-]{1,8}number|emergency[ _\\t-]{1,8}telephone[ _\\t-]{1,8}numbre|emergency[ _\\t-]{1,8}telephone[ _\\t-]{1,8}numebr|emergency[ _\\t-]{1,8}telephone[ _\\t-]{1,8}unmber|emergency[ _\\t-]{1,8}telepohne[ _\\t-]{1,8}number|emergency[ _\\t-]{1,8}telpehone[ _\\t-]{1,8}number|emergency[ _\\t-]{1,8}tleephone[ _\\t-]{1,8}number|emergenyc[ _\\t-]{1,8}telephone[ _\\t-]{1,8}number|emergnecy[ _\\t-]{1,8}telephone[ _\\t-]{1,8}number|emregency[ _\\t-]{1,8}telephone[ _\\t-]{1,8}number|meergency[ _\\t-]{1,8}telephone[ _\\t-]{1,8}number|eergency[ _\\t-]{1,8}telephone[ _\\t-]{1,8}number|emegency[ _\\t-]{1,8}telephone[ _\\t-]{1,8}number|emerency[ _\\t-]{1,8}telephone[ _\\t-]{1,8}number|emergecy[ _\\t-]{1,8}telephone[ _\\t-]{1,8}number|emergenc[ _\\t-]{1,8}telephone[ _\\t-]{1,8}number|emergency[ _\\t-]{1,8}elephone[ _\\t-]{1,8}number|emergency[ _\\t-]{1,8}teephone[ _\\t-]{1,8}number|emergency[ _\\t-]{1,8}telehone[ _\\t-]{1,8}number|emergency[ _\\t-]{1,8}telephne[ _\\t-]{1,8}number|emergency[ _\\t-]{1,8}telephoe[ _\\t-]{1,8}number|emergency[ _\\t-]{1,8}telephon[ _\\t-]{1,8}number|emergency[ _\\t-]{1,8}telephone[ _\\t-]{1,8}nmber|emergency[ _\\t-]{1,8}telephone[ _\\t-]{1,8}nuber|emergency[ _\\t-]{1,8}telephone[ _\\t-]{1,8}numbe|emergency[ _\\t-]{1,8}telephone[ _\\t-]{1,8}numbr|emergency[ _\\t-]{1,8}telephone[ _\\t-]{1,8}numer|emergency[ _\\t-]{1,8}telepone[ _\\t-]{1,8}number|emergency[ _\\t-]{1,8}telphone[ _\\t-]{1,8}number|emergency[ _\\t-]{1,8}tlephone[ _\\t-]{1,8}number|emergeny[ _\\t-]{1,8}telephone[ _\\t-]{1,8}number|emergncy[ _\\t-]{1,8}telephone[ _\\t-]{1,8}number|emrgency[ _\\t-]{1,8}telephone[ _\\t-]{1,8}number|mergency[ _\\t-]{1,8}telephone[ _\\t-]{1,8}number|eemergency[ _\\t-]{1,8}phone[ _\\t-]{1,8}number|emeergency[ _\\t-]{1,8}phone[ _\\t-]{1,8}number|emergeency[ _\\t-]{1,8}phone[ _\\t-]{1,8}number|emergenccy[ _\\t-]{1,8}phone[ _\\t-]{1,8}number|emergency[ _\\t-]{1,8}phhone[ _\\t-]{1,8}number|emergency[ _\\t-]{1,8}phone[ _\\t-]{1,8}nnumber|emergency[ _\\t-]{1,8}phone[ _\\t-]{1,8}numbber|emergency[ _\\t-]{1,8}phone[ _\\t-]{1,8}numbeer|emergency[ _\\t-]{1,8}phone[ _\\t-]{1,8}numberr|emergency[ _\\t-]{1,8}phone[ _\\t-]{1,8}nummber|emergency[ _\\t-]{1,8}phone[ _\\t-]{1,8}nuumber|emergency[ _\\t-]{1,8}phonee[ _\\t-]{1,8}number|emergency[ _\\t-]{1,8}phonne[ _\\t-]{1,8}number|emergency[ _\\t-]{1,8}phoone[ _\\t-]{1,8}number|emergency[ _\\t-]{1,8}pphone[ _\\t-]{1,8}number|emergencyy[ _\\t-]{1,8}phone[ _\\t-]{1,8}number|emergenncy[ _\\t-]{1,8}phone[ _\\t-]{1,8}number|emerggency[ _\\t-]{1,8}phone[ _\\t-]{1,8}number|emerrgency[ _\\t-]{1,8}phone[ _\\t-]{1,8}number|emmergency[ _\\t-]{1,8}phone[ _\\t-]{1,8}number|p[ \\t]{1,3}h[ \\t]{1,3}o[ \\t]{1,3}n[ \\t]{1,3}e|eemrgency[ _\\t-]{1,8}phone[ _\\t-]{1,8}number|emegrency[ _\\t-]{1,8}phone[ _\\t-]{1,8}number|emeregncy[ _\\t-]{1,8}phone[ _\\t-]{1,8}number|emergecny[ _\\t-]{1,8}phone[ _\\t-]{1,8}number|emergency[ _\\t-]{1,8}hpone[ _\\t-]{1,8}number|emergency[ _\\t-]{1,8}phnoe[ _\\t-]{1,8}number|emergency[ _\\t-]{1,8}phoen[ _\\t-]{1,8}number|emergency[ _\\t-]{1,8}phone[ _\\t-]{1,8}nmuber|emergency[ _\\t-]{1,8}phone[ _\\t-]{1,8}nubmer|emergency[ _\\t-]{1,8}phone[ _\\t-]{1,8}number|emergency[ _\\t-]{1,8}phone[ _\\t-]{1,8}numbre|emergency[ _\\t-]{1,8}phone[ _\\t-]{1,8}numebr|emergency[ _\\t-]{1,8}phone[ _\\t-]{1,8}unmber|emergency[ _\\t-]{1,8}pohne[ _\\t-]{1,8}number|emergenyc[ _\\t-]{1,8}phone[ _\\t-]{1,8}number|emergnecy[ _\\t-]{1,8}phone[ _\\t-]{1,8}number|emregency[ _\\t-]{1,8}phone[ _\\t-]{1,8}number|meergency[ _\\t-]{1,8}phone[ _\\t-]{1,8}number|eergency[ _\\t-]{1,8}phone[ _\\t-]{1,8}number|emegency[ _\\t-]{1,8}phone[ _\\t-]{1,8}number|emerency[ _\\t-]{1,8}phone[ _\\t-]{1,8}number|emergecy[ _\\t-]{1,8}phone[ _\\t-]{1,8}number|emergenc[ _\\t-]{1,8}phone[ _\\t-]{1,8}number|emergency[ _\\t-]{1,8}phne[ _\\t-]{1,8}number|emergency[ _\\t-]{1,8}phoe[ _\\t-]{1,8}number|emergency[ _\\t-]{1,8}phone[ _\\t-]{1,8}nmber|emergency[ _\\t-]{1,8}phone[ _\\t-]{1,8}nuber|emergency[ _\\t-]{1,8}phone[ _\\t-]{1,8}numbe|emergency[ _\\t-]{1,8}phone[ _\\t-]{1,8}numbr|emergency[ _\\t-]{1,8}phone[ _\\t-]{1,8}numer|emergeny[ _\\t-]{1,8}phone[ _\\t-]{1,8}number|emergncy[ _\\t-]{1,8}phone[ _\\t-]{1,8}number|emrgency[ _\\t-]{1,8}phone[ _\\t-]{1,8}number|mergency[ _\\t-]{1,8}phone[ _\\t-]{1,8}number|teelephone[ _\\t-]{1,8}number|teleephone[ _\\t-]{1,8}number|telephhone[ _\\t-]{1,8}number|telephone[ _\\t-]{1,8}nnumber|telephone[ _\\t-]{1,8}numbber|telephone[ _\\t-]{1,8}numbeer|telephone[ _\\t-]{1,8}numberr|telephone[ _\\t-]{1,8}nummber|telephone[ _\\t-]{1,8}nuumber|telephonee[ _\\t-]{1,8}number|telephonne[ _\\t-]{1,8}number|telephoone[ _\\t-]{1,8}number|telepphone[ _\\t-]{1,8}number|tellephone[ _\\t-]{1,8}number|ttelephone[ _\\t-]{1,8}number|etlephone[ _\\t-]{1,8}number|teelphone[ _\\t-]{1,8}number|telehpone[ _\\t-]{1,8}number|telephnoe[ _\\t-]{1,8}number|telephoen[ _\\t-]{1,8}number|telephone[ _\\t-]{1,8}nmuber|telephone[ _\\t-]{1,8}nubmer|telephone[ _\\t-]{1,8}number|telephone[ _\\t-]{1,8}numbre|telephone[ _\\t-]{1,8}numebr|telephone[ _\\t-]{1,8}unmber|telepohne[ _\\t-]{1,8}number|telpehone[ _\\t-]{1,8}number|tleephone[ _\\t-]{1,8}number|ccontact[ _\\t-]{1,8}number|conntact[ _\\t-]{1,8}number|contaact[ _\\t-]{1,8}number|contacct[ _\\t-]{1,8}number|contact[ _\\t-]{1,8}nnumber|contact[ _\\t-]{1,8}numbber|contact[ _\\t-]{1,8}numbeer|contact[ _\\t-]{1,8}numberr|contact[ _\\t-]{1,8}nummber|contact[ _\\t-]{1,8}nuumber|contactt[ _\\t-]{1,8}number|conttact[ _\\t-]{1,8}number|coontact[ _\\t-]{1,8}number|elephone[ _\\t-]{1,8}number|teephone[ _\\t-]{1,8}number|telehone[ _\\t-]{1,8}number|telephne[ _\\t-]{1,8}number|telephoe[ _\\t-]{1,8}number|telephon[ _\\t-]{1,8}number|telephone[ _\\t-]{1,8}nmber|telephone[ _\\t-]{1,8}nuber|telephone[ _\\t-]{1,8}numbe|telephone[ _\\t-]{1,8}numbr|telephone[ _\\t-]{1,8}numer|telepone[ _\\t-]{1,8}number|telphone[ _\\t-]{1,8}number|tlephone[ _\\t-]{1,8}number|cnotact[ _\\t-]{1,8}number|conatct[ _\\t-]{1,8}number|contact[ _\\t-]{1,8}nmuber|contact[ _\\t-]{1,8}nubmer|contact[ _\\t-]{1,8}number|contact[ _\\t-]{1,8}numbre|contact[ _\\t-]{1,8}numebr|contact[ _\\t-]{1,8}unmber|contatc[ _\\t-]{1,8}number|contcat[ _\\t-]{1,8}number|cotnact[ _\\t-]{1,8}number|mmobile[ _\\t-]{1,8}number|mobbile[ _\\t-]{1,8}number|mobiile[ _\\t-]{1,8}number|mobile[ _\\t-]{1,8}nnumber|mobile[ _\\t-]{1,8}numbber|mobile[ _\\t-]{1,8}numbeer|mobile[ _\\t-]{1,8}numberr|mobile[ _\\t-]{1,8}nummber|mobile[ _\\t-]{1,8}nuumber|mobilee[ _\\t-]{1,8}number|mobille[ _\\t-]{1,8}number|moobile[ _\\t-]{1,8}number|ocntact[ _\\t-]{1,8}number|cntact[ _\\t-]{1,8}number|conact[ _\\t-]{1,8}number|contact[ _\\t-]{1,8}nmber|contact[ _\\t-]{1,8}nuber|contact[ _\\t-]{1,8}numbe|contact[ _\\t-]{1,8}numbr|contact[ _\\t-]{1,8}numer|contat[ _\\t-]{1,8}number|contct[ _\\t-]{1,8}number|cotact[ _\\t-]{1,8}number|mboile[ _\\t-]{1,8}number|mobiel[ _\\t-]{1,8}number|mobile[ _\\t-]{1,8}nmuber|mobile[ _\\t-]{1,8}nubmer|mobile[ _\\t-]{1,8}number|mobile[ _\\t-]{1,8}numbre|mobile[ _\\t-]{1,8}numebr|mobile[ _\\t-]{1,8}unmber|moblie[ _\\t-]{1,8}number|moible[ _\\t-]{1,8}number|ombile[ _\\t-]{1,8}number|ontact[ _\\t-]{1,8}number|phhone[ _\\t-]{1,8}number|phone[ _\\t-]{1,8}nnumber|phone[ _\\t-]{1,8}numbber|phone[ _\\t-]{1,8}numbeer|phone[ _\\t-]{1,8}numberr|phone[ _\\t-]{1,8}nummber|phone[ _\\t-]{1,8}nuumber|phonee[ _\\t-]{1,8}number|phonne[ _\\t-]{1,8}number|phoone[ _\\t-]{1,8}number|pphone[ _\\t-]{1,8}number|hpone[ _\\t-]{1,8}number|mbile[ _\\t-]{1,8}number|mobie[ _\\t-]{1,8}number|mobile[ _\\t-]{1,8}nmber|mobile[ _\\t-]{1,8}nuber|mobile[ _\\t-]{1,8}numbe|mobile[ _\\t-]{1,8}numbr|mobile[ _\\t-]{1,8}numer|obile[ _\\t-]{1,8}number|phnoe[ _\\t-]{1,8}number|phoen[ _\\t-]{1,8}number|phone[ _\\t-]{1,8}nmuber|phone[ _\\t-]{1,8}nubmer|phone[ _\\t-]{1,8}number|phone[ _\\t-]{1,8}numbre|phone[ _\\t-]{1,8}numebr|phone[ _\\t-]{1,8}unmber|pohne[ _\\t-]{1,8}number|phne[ _\\t-]{1,8}number|phoe[ _\\t-]{1,8}number|phone[ _\\t-]{1,8}nmber|phone[ _\\t-]{1,8}nuber|phone[ _\\t-]{1,8}numbe|phone[ _\\t-]{1,8}numbr|phone[ _\\t-]{1,8}numer|tel[ _\\t-]{1,8}number|mobile[ _\\t-]{1,8}no|phone[ _\\t-]{1,8}no|tel[ _\\t-]{1,8}no|teelephone|teleephone|telephhone|telephonee|telephonne|telephoone|telepphone|tellephone|ttelephone|etlephone|teelphone|telehpone|telephnoe|telephoen|telephone|telepohne|telpehone|tleephone|elephone|teephone|telehone|telephne|telephoe|telephon|telepone|telphone|tlephone|phhone|phonee|phonne|phoone|pphone|hpone|phnoe|phoen|phone|pohne|phne|phoe|fax|tel)\\.?(?:\"|\\x27|`|\\*\\*)?[ \\t]{0,8}(?:[:=#][ \\t\\r\\n]{0,8}|[ \\t]{1,8}(?:is|was|is[ \\t]{1,8}listed[ \\t]{1,8}as)[ \\t]{1,8}))(?:\"|\\x27|`|\\*\\*)?([+(]?[0-9][0-9 ()-]{6,24}[0-9])"
+      },
+      {
+        "validator": "us_ssn_labelled",
+        "boundary": "labelled_numeric",
+        "confidence": 0.85,
+        "explanation_key": "us_ssn_disclosure",
+        "rule_id": "identity.reference_pack",
+        "category": "identity",
+        "flags": "i",
+        "group": 1,
+        "pattern": "(?:(?:s[ \\t]{1,3}o[ \\t]{1,3}c[ \\t]{1,3}i[ \\t]{1,3}a[ \\t]{1,3}l[ \\t]{1,3}s[ \\t]{1,3}e[ \\t]{1,3}c[ \\t]{1,3}u[ \\t]{1,3}r[ \\t]{1,3}i[ \\t]{1,3}t[ \\t]{1,3}y[ \\t]{1,3}n[ \\t]{1,3}u[ \\t]{1,3}m[ \\t]{1,3}b[ \\t]{1,3}e[ \\t]{1,3}r|soccial[ _\\t-]{1,8}security[ _\\t-]{1,8}number|sociaal[ _\\t-]{1,8}security[ _\\t-]{1,8}number|social[ _\\t-]{1,8}seccurity[ _\\t-]{1,8}number|social[ _\\t-]{1,8}securiity[ _\\t-]{1,8}number|social[ _\\t-]{1,8}securitty[ _\\t-]{1,8}number|social[ _\\t-]{1,8}security[ _\\t-]{1,8}nnumber|social[ _\\t-]{1,8}security[ _\\t-]{1,8}numbber|social[ _\\t-]{1,8}security[ _\\t-]{1,8}numbeer|social[ _\\t-]{1,8}security[ _\\t-]{1,8}numberr|social[ _\\t-]{1,8}security[ _\\t-]{1,8}nummber|social[ _\\t-]{1,8}security[ _\\t-]{1,8}nuumber|social[ _\\t-]{1,8}securityy[ _\\t-]{1,8}number|social[ _\\t-]{1,8}securrity[ _\\t-]{1,8}number|social[ _\\t-]{1,8}secuurity[ _\\t-]{1,8}number|social[ _\\t-]{1,8}seecurity[ _\\t-]{1,8}number|social[ _\\t-]{1,8}ssecurity[ _\\t-]{1,8}number|sociall[ _\\t-]{1,8}security[ _\\t-]{1,8}number|sociial[ _\\t-]{1,8}security[ _\\t-]{1,8}number|soocial[ _\\t-]{1,8}security[ _\\t-]{1,8}number|ssocial[ _\\t-]{1,8}security[ _\\t-]{1,8}number|oscial[ _\\t-]{1,8}security[ _\\t-]{1,8}number|scoial[ _\\t-]{1,8}security[ _\\t-]{1,8}number|socail[ _\\t-]{1,8}security[ _\\t-]{1,8}number|social[ _\\t-]{1,8}escurity[ _\\t-]{1,8}number|social[ _\\t-]{1,8}sceurity[ _\\t-]{1,8}number|social[ _\\t-]{1,8}secruity[ _\\t-]{1,8}number|social[ _\\t-]{1,8}secuirty[ _\\t-]{1,8}number|social[ _\\t-]{1,8}security[ _\\t-]{1,8}nmuber|social[ _\\t-]{1,8}security[ _\\t-]{1,8}nubmer|social[ _\\t-]{1,8}security[ _\\t-]{1,8}number|social[ _\\t-]{1,8}security[ _\\t-]{1,8}numbre|social[ _\\t-]{1,8}security[ _\\t-]{1,8}numebr|social[ _\\t-]{1,8}security[ _\\t-]{1,8}unmber|social[ _\\t-]{1,8}securiyt[ _\\t-]{1,8}number|social[ _\\t-]{1,8}securtiy[ _\\t-]{1,8}number|social[ _\\t-]{1,8}seucrity[ _\\t-]{1,8}number|socila[ _\\t-]{1,8}security[ _\\t-]{1,8}number|soical[ _\\t-]{1,8}security[ _\\t-]{1,8}number|ocial[ _\\t-]{1,8}security[ _\\t-]{1,8}number|scial[ _\\t-]{1,8}security[ _\\t-]{1,8}number|socal[ _\\t-]{1,8}security[ _\\t-]{1,8}number|socia[ _\\t-]{1,8}security[ _\\t-]{1,8}number|social[ _\\t-]{1,8}ecurity[ _\\t-]{1,8}number|social[ _\\t-]{1,8}scurity[ _\\t-]{1,8}number|social[ _\\t-]{1,8}secrity[ _\\t-]{1,8}number|social[ _\\t-]{1,8}secuity[ _\\t-]{1,8}number|social[ _\\t-]{1,8}securit[ _\\t-]{1,8}number|social[ _\\t-]{1,8}security[ _\\t-]{1,8}nmber|social[ _\\t-]{1,8}security[ _\\t-]{1,8}nuber|social[ _\\t-]{1,8}security[ _\\t-]{1,8}numbe|social[ _\\t-]{1,8}security[ _\\t-]{1,8}numbr|social[ _\\t-]{1,8}security[ _\\t-]{1,8}numer|social[ _\\t-]{1,8}securiy[ _\\t-]{1,8}number|social[ _\\t-]{1,8}securty[ _\\t-]{1,8}number|social[ _\\t-]{1,8}seurity[ _\\t-]{1,8}number|socil[ _\\t-]{1,8}security[ _\\t-]{1,8}number|soial[ _\\t-]{1,8}security[ _\\t-]{1,8}number|ssn[ _\\t-]{1,8}no|us[ _\\t-]{1,8}ssn|ssn)\\.?(?:\"|\\x27|`|\\*\\*)?[ \\t]{0,8}(?:[:=#][ \\t\\r\\n]{0,8}|[ \\t]{1,8}(?:is|was|is[ \\t]{1,8}listed[ \\t]{1,8}as)[ \\t]{1,8})|(?:social[ _\\t-]{1,8}security[ _\\t-]{1,8}number)[ \\t]{1,8})(?:\"|\\x27|`|\\*\\*)?([0-9]{3}-[0-9]{2}-[0-9]{4})"
+      }
+    ],
+    "credential_aliases": {
+      "one_time_code": ["kod", "kod pengesahan", "kod keselamatan", "kod OTP", "TAC", "TAC code", "reset code", "sign in OTP", "OTP code", "login OTP", "one time PIN", "kod akses", "kod log masuk", "kod sekali guna",
+        "2FA", "MFA", "login verification", "access code", "confirmation code", "two step verification code"],
+      "pin": ["nombor PIN", "PIN number"],
+      "recovery_code": ["recovery codes", "backup codes", "kod pemulihan"],
+      "password": [
+        "passwords", "confirm password", "DB password", "database password", "old password", "kata sandi",
+        "temporary password",
+        "new password"
+      ],
+      "access_secret": [
+        "private key", "deploy token", "deployment token", "session ID", "sid",
+        "API keys", "access tokens", "webhook secret", "kunci API", "token akses", "session cookie"
+      ]
+    }
+  }
+}

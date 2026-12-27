@@ -1,0 +1,74 @@
+{
+  "manifest_version": 3,
+  "name": "Privacy Guardian",
+  "version": "0.6.31",
+  "description": "Spot sensitive details in supported drafts before sharing. Review and reduce what you disclose, right on your device.",
+  "icons": {
+    "16": "icons/brand-16.png",
+    "32": "icons/brand-32.png",
+    "48": "icons/brand-48.png",
+    "128": "icons/brand-128.png"
+  },
+  "permissions": [
+    "storage",
+    "scripting",
+    "activeTab"
+  ],
+  "optional_host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:8000/*",
+    "http://127.0.0.1:8765/*",
+    "https://127.0.0.1:8765/*"
+  ],
+  "background": {
+    "service_worker": "worker.mjs",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Privacy Guardian",
+    "default_icon": {
+      "16": "icons/brand-16.png",
+      "32": "icons/brand-32.png"
+    },
+    "default_popup": "popup.html"
+  },
+  "options_ui": {
+    "page": "preferences.html",
+    "open_in_tab": true
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://127.0.0.1:8765/fixture.html",
+        "https://127.0.0.1:8765/fixture.html",
+        "http://127.0.0.1:8765/adapters.html",
+        "https://127.0.0.1:8765/adapters.html"
+      ],
+      "include_globs": [
+        "http://127.0.0.1:8765/fixture.html",
+        "https://127.0.0.1:8765/fixture.html",
+        "http://127.0.0.1:8765/adapters.html",
+        "https://127.0.0.1:8765/adapters.html"
+      ],
+      "js": [
+        "integration_diagnostics.js",
+        "shared/review_actions.js",
+        "shared/editor_text.js",
+        "chatgpt_adapter.js",
+        "web_adapters.js",
+        "adapters.js",
+        "ui-theme.js",
+        "editor_badge.js",
+        "content.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; connect-src 'self' http://127.0.0.1:8000"
+  }
+}

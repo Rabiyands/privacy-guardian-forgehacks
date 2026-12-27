@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Private Composer · Privacy Guardian</title>
+<link rel="icon" href="icons/brand-32.png"><script src="ui-theme.js" data-page defer></script>
+<link rel="stylesheet" href="ui.css">
+<script type="module" src="navigation.mjs"></script><link rel="stylesheet" href="workspace.css">
+<script type="module" src="composer.mjs"></script></head>
+<body class="workspace-page"><div class="page">
+<header class="sidebar"></header>
+<main><div class="intro"><p class="eyebrow">On this device</p><h1>Private Composer</h1>
+<p>Check a draft, review each suggestion, then preview your edits. Nothing is sent automatically.</p></div>
+<div class="columns">
+<div class="flow">
+<section class="section-card">
+<div class="spread"><h2><label for="draft">Your draft</label></h2><button id="clear">Clear draft</button></div>
+<textarea id="draft" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off" placeholder="Type or paste your text here…" rows="8"></textarea>
+<div class="spread"><small id="length"></small><button id="example">Try a fictional ticket</button></div>
+<div class="actions"><button class="primary" id="check">Check draft</button><button id="undo" disabled>Undo edit</button></div>
+<p class="hint">Drafts stay in memory. Only labels you explicitly save can be recovered later. Clipboard history may retain copied text.</p>
+</section>
+<section class="section-card" id="output" hidden>
+<h2 id="preview-title" tabindex="-1">Preview</h2><pre id="preview"></pre>
+<p id="summary"></p><button class="primary" id="apply">Apply and recheck</button>
+<p id="copy-skipped" hidden><span></span> <a href="preferences.html#sensitive" target="_blank" rel="noopener">Choose checks in Settings</a></p>
+<p class="notice" id="copy-coverage" data-tone="warning" role="alert" hidden></p>
+<label class="check" id="limited-approval" hidden><input type="checkbox" id="accept-limited" aria-describedby="copy-coverage"><span>I checked for names, organisations and places myself and accept this limited check.</span></label>
+<label class="check" id="approval"><input type="checkbox" id="approve" aria-describedby="copy-coverage summary"><span id="approval-text"></span></label>
+<button class="primary" id="copy" aria-describedby="copy-coverage copy-skipped summary" disabled>Copy reviewed text</button>
+<p role="status" id="copied"></p>
+</section>
+</div>
+<section class="section-card companion">
+<h2>Who is this for?</h2>
+<div class="segments" role="group" aria-label="Sharing purpose"><button id="engineering" aria-pressed="true">Engineering</button><button id="ai" aria-pressed="false">External AI</button></div>
+<div class="pair" id="scope" hidden><label id="purpose-options">Other purpose<select id="custom-purpose"></select></label>
+<label id="destination-options">Destination<select id="destination"></select></label></div>
+<p class="hint"><a href="rules.html" target="_blank" rel="noopener">Protection rules</a> · <span id="rule-state">Loading…</span></p>
+<p id="purpose"></p><p class="hint">Changing purpose resets suggestions. Website send rules stay the same.</p>
+<p class="notice" id="status" role="status" tabindex="-1"></p><a class="setup-help" href="onboarding.html" target="_blank" rel="noopener">Check protection in Setup →</a>
+<div id="results" hidden><div class="spread"><h2 id="count"></h2><button id="preview-button" class="primary">Preview changes</button></div><div id="findings"></div></div>
+</section></div>
+<section class="section-card" id="recovery">
+<div class="spread"><h2>Encrypted recovery</h2><span class="step-label">Optional</span></div>
+<p>Save only the original values behind labels you choose. For example, you can restore the name behind a coded label later. Your draft is never saved.</p>
+<div class="actions"><button id="choose-save" disabled>Choose labels to save</button><button id="manage">Open saved labels</button></div>
+<p class="hint" id="recovery-hint">Apply labels and recheck to enable saving. To recover, paste text with saved codes into the draft above.</p>
+<p class="notice" id="vault-status" role="status" hidden></p><a class="setup-help" href="onboarding.html" target="_blank" rel="noopener">Check the Windows helper in Setup →</a>
+<div id="vault-body" hidden>
+<div id="save-options" hidden>
+<p>Choose only values you need. Saving adds a random draft code to each selected label. Use the updated text for later recovery. The code can link copies of this draft.</p>
+<div id="save-list"></div>
+<button id="save-labels" class="primary" disabled>Encrypt and save selected</button>
+</div>
+<div id="saved-options" hidden>
+<label for="record">Saved draft code</label><select id="record"></select>
+<div class="actions"><button id="unlock" class="primary">Preview matches</button><button id="forget" class="danger">Forget…</button></div>
+<div id="confirm-forget" hidden><p>This deletes the saved set from the helper. Its labels can no longer be recovered here.</p><button id="delete-record" class="danger">Delete this set</button></div>
+<div id="restore-options" hidden>
+<h3>Choose what to restore</h3>
+<p>Approve each occurrence. Unknown, ambiguous and unchecked labels stay unchanged.</p>
+<div id="restore-list"></div><button id="restore" class="primary" disabled>Restore approved here</button>
+</div>
+<div id="restored" hidden><h3>Restored text · private view</h3>
+<pre id="restored-text" tabindex="0"></pre>
+<p>Your draft and clipboard are unchanged.</p></div>
+</div>
+<p class="hint">This view locks after two minutes of inactivity or when you leave the tab.</p>
+<button id="lock">Lock and close</button>
+</div>
+<details><summary>Who can recover these values?</summary>
+<p>Windows DPAPI protects selected values under the account running the local helper. Apps running as that user could recover them. Anyone with access to this unlocked session may see them.</p>
+<p>Losing your Windows profile, device or helper database can make recovery impossible. There is no cloud backup. Deletion cannot retract copies or backups.</p></details>
+</section>
+</main></div></body></html>

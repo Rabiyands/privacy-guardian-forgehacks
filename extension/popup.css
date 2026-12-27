@@ -1,0 +1,119 @@
+/* The same popup can also be opened as an extension tab. */
+html { width: 400px; max-width: 100%; margin-inline: auto; font-size: 15px; }
+html body { width: 100%; min-width: 0; font-size: 14px; overflow-wrap: anywhere; }
+main { padding: 0 12px 24px; }
+header, .brand, .title, .page-links { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+header, .title { justify-content: space-between; }
+header { padding: 12px 4px; }
+.brand { letter-spacing: -.02em; font-size: 16px; }
+#refresh-status {
+  background: transparent;
+  color: var(--pg-muted);
+  border-color: transparent;
+  gap: 4px;
+  font-size: 13px;
+  padding: 4px;
+}
+#refresh-status:hover { color: var(--pg-primary); background: var(--pg-tint); }
+#refresh-status svg { width: 16px; height: 16px; stroke: currentColor; stroke-width: 2; fill: none; }
+.protection, main > section {
+  padding: 16px;
+  border-radius: 8px;
+  border: 1px solid var(--pg-line);
+  box-shadow: var(--pg-shadow);
+  background: var(--pg-surface);
+  margin-bottom: 24px;
+}
+html h1, html h2 { font-size: 18px; margin: 0; letter-spacing: -.02em; }
+.title .eyebrow { font-size: 12px; letter-spacing: normal; text-transform: none; color: var(--pg-muted); margin: 0; }
+
+.sr-only { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+#status { border: 0; background: none; padding: 0; margin: 0; color: var(--pg-primary); }
+#status strong { font-size: 19px; letter-spacing: -.025em; }
+#status[data-tone=warning] { color: var(--pg-warning); }
+#status[data-tone=error] { color: var(--pg-danger); }
+#next-step { margin: 4px 0 12px; font-size: 14px; }
+.protection,main > section { margin-bottom: 10px; border-radius: 13px; }
+.protection { padding-bottom: 8px; }
+main .actions { gap: 8px; }
+main .actions > * { flex: 1 1 120px; padding: 6px; min-height: 38px; font-size: 14px; }
+.page-links {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 2px 6px;
+  padding: 6px;
+  background: var(--pg-surface);
+  border: 1px solid var(--pg-line);
+  border-radius: 12px;
+  margin-bottom: 10px;
+}
+.page-links a {
+  padding: 7px;
+  display: flex;
+  align-items: center;
+  min-height: 34px;
+  color: var(--pg-primary);
+  font-weight: 600;
+  text-decoration: none;
+  font-size: 14px;
+  border-radius: 7px;
+  line-height: 1.3;
+}
+.page-links:not(.more-links) a:nth-child(-n+2) { background: var(--pg-tint); }
+.page-links a:hover { background: var(--pg-surface-soft); text-decoration: underline; }
+.protection details { margin-top: 9px; }
+dl { margin: 8px 0; }
+dt { font-size: 13px; font-weight: 650; }
+dd { margin: 0 0 8px; color: var(--pg-muted); }
+main section p { font-size: 13px; margin: 8px 0; color: var(--pg-muted); }
+#site-origin, #site-status { color: var(--pg-ink); }
+#site-origin { font-weight: 650; }
+main details { margin-top: 12px; font-size: 13px; }
+main details button { margin: 4px 4px 4px 0; }
+main details summary { padding: 8px 0; }
+#page-diagnostic-data { display: block; width: 100%; min-width: 0; resize: vertical; }
+.skip {
+  position: absolute;
+  top: -150px;
+  left: 16px;
+  max-width: calc(100% - 32px);
+  padding: 10px 12px;
+  border: 2px solid var(--pg-primary);
+  border-radius: 8px;
+  background: var(--pg-surface);
+  z-index: 10;
+}
+
+.skip:focus {
+  top: 12px;
+}
+
+main:focus-visible {
+  outline: 3px solid var(--pg-focus);
+  outline-offset: -4px;
+}
+
+
+@media(max-width:350px) {
+  main { padding-inline: 8px; }
+  header { gap: 4px; padding-inline: 0; }
+  .brand { font-size: 14px; gap: 4px; }
+  .brand-mark { width: 20px; height: 20px; }
+  #refresh-status { font-size: 12px; padding: 0; }
+  main > section, .protection { padding: 12px; }
+  .page-links a { padding-inline: 4px; }
+}
+@media(forced-colors:active) {
+  :focus-visible { outline-color: Highlight; }
+}
+
+.capabilities { display:grid; grid-template-columns:auto 1fr; gap:6px 12px; }
+.capabilities dd { font-size:13px; margin:0; }
+.site-card .actions:has(button:not([hidden])) { margin-bottom:12px; }
+
+html .protection { background:linear-gradient(125deg,var(--pg-tint),var(--pg-surface)); border-radius:16px; }
+#status:not([data-tone=warning],[data-tone=error]) { color:var(--pg-ink); }
+#status strong { font:400 24px/1.2 var(--pg-display); }
+.page-links a { color:var(--pg-action); }
+.page-links:not(.more-links) a:nth-child(-n+2) { background:var(--pg-selected); }
+.page-links a:hover { background:var(--pg-tint); }

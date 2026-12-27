@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reports · Privacy Guardian</title><link rel="icon" href="icons/brand-32.png">
+<script src="ui-theme.js" data-page defer></script><link rel="stylesheet" href="ui.css">
+<script type="module" src="navigation.mjs"></script><link rel="stylesheet" href="workspace.css">
+<script type="module" src="reports.mjs"></script></head>
+<body class="workspace-page"><div class="page">
+<header class="sidebar"></header>
+<main>
+<div class="spread"><div class="intro"><p class="eyebrow">Review history</p>
+<h1>Reports</h1><p>Compare your choices with the previous 7, 14 or 30 days.</p></div>
+<a class="button" href="activity.html#insights">View insights →</a></div>
+<section class="section-card">
+<div id="filters">
+<label>Period<select id="days"><option value="7">7 days</option><option value="14">14 days</option><option value="30">30 days</option></select></label>
+<label>Decision<select id="action"><option value="all">All decisions</option><option value="cancel">Returned to editing</option><option value="continue">Continued once</option></select></label>
+<label>Final risk<select id="risk"><option value="all">All levels</option><option value="low">Low + informational</option><option value="moderate">Moderate</option><option value="high">High</option><option value="critical">Critical (legacy)</option></select></label>
+<label>Final category<select id="category"><option value="all">All categories</option></select></label>
+</div>
+<div class="spread">
+<label class="check"><input type="checkbox" id="today" checked> Include today and compare up to this time of day</label>
+<div class="actions"><button id="reset">Reset filters</button><button class="primary" id="refresh">Refresh</button></div></div>
+</section>
+<section class="section-card history-state" aria-label="Recording status">
+<div class="spread">
+<p role="status" id="state">Reading saved activity…</p>
+<a class="button" id="reconnect" href="onboarding.html" hidden>Check connection →</a>
+</div>
+<p id="empty" hidden></p>
+<div class="actions"><a href="preferences.html#summary-preference">Change recording settings</a>
+<a href="preferences.html#summaries">Manage saved counts</a></div>
+</section>
+<div id="report" hidden>
+<div class="metrics" id="totals"></div>
+<section class="section-card">
+<div class="spread"><h2>Recorded decisions by day</h2>
+<div class="spread legend"><span>Current</span><span>Previous</span></div></div>
+<p id="range" class="hint"></p>
+<p id="trend-help" class="hint" hidden>Scroll sideways or use the left and right arrow keys to see more days.</p>
+<div id="trend" tabindex="0" role="region" aria-label="Daily comparison" aria-describedby="trend-help"></div>
+<p id="gaps"></p>
+<p class="hint">A dash means there are no retained records for that day. Recording may have been off, unavailable or cleared. Zero means records exist but none match the filters. A gap cannot establish that there was no activity.</p>
+</section>
+<details class="section-card" id="export"><summary>Preview and download counts (CSV)</summary>
+<p>Includes daily totals before and after filtering, continued decisions, decisions with findings and final occurrences. Small counts may reveal patterns. Previously downloaded files remain after erasure.</p>
+<pre id="csv" tabindex="0"></pre><button class="primary" id="download">Download aggregate CSV</button></details>
+</div>
+<details class="section-card reading"><summary>How to read this report</summary>
+<p>One final choice per recorded website review. A category filter selects decisions containing that category and counts only its occurrences. Repeated matches can contribute several occurrences in one decision. “Continued once” records a handoff to a website. Delivery and prevented disclosures are unknown.</p>
+<p class="hint">Counts cover up to 5,000 retained choices. Manual, Composer and simulation checks, automatic passes, unfinished reviews and failed checks are excluded. Rechecks replace earlier results. Offline decisions are not queued.</p></details>
+</main></div></body></html>

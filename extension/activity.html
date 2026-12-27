@@ -1,0 +1,50 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Activity · Privacy Guardian</title><link rel="icon" href="icons/brand-32.png">
+<script src="ui-theme.js" data-page defer></script><link rel="stylesheet" href="ui.css">
+<script type="module" src="navigation.mjs"></script>
+<link rel="stylesheet" href="workspace.css"><script type="module" src="activity.mjs"></script></head>
+<body class="workspace-page"><div class="page">
+<header class="sidebar"></header>
+<main><div class="spread"><div class="intro"><p class="eyebrow">Review history</p>
+<h1>Review activity</h1><p>See how often you returned to editing or chose to continue after a warning.</p></div>
+<div class="spread"><label for="period">Period</label><select id="period">
+<option value="1">Today</option><option value="7" selected>Last 7 days</option>
+<option value="30">Last 30 days</option><option value="0">All retained</option></select><button id="refresh">Refresh</button></div></div>
+<section class="section-card history-state" aria-label="Recording status">
+<div class="spread">
+<p role="status" id="state">Reading saved activity…</p>
+<a class="button" id="reconnect" href="onboarding.html" hidden>Check connection →</a>
+</div>
+<p id="empty" hidden></p>
+<div class="actions"><a href="preferences.html#summary-preference">Change recording settings</a>
+<a href="preferences.html#summaries">Manage saved counts</a></div>
+</section>
+<div id="report" hidden>
+<div class="metrics">
+<div class="section-card">Recorded decisions<strong id="total"></strong></div>
+<div class="section-card">Returned to editing<strong id="cancel"></strong></div>
+<div class="section-card">Continued once<strong id="continue"></strong></div>
+</div>
+<section id="insights" class="section-card guide">
+<div class="spread"><h2>Suggestions for you</h2><span class="step-label">From saved counts</span></div>
+<p class="hint">The details you most often chose to share appear first. Suggestions use counts alone.</p>
+<div id="tips"></div>
+</section>
+<div class="columns">
+<section class="section-card"><h2>Details found in reviews</h2><p class="hint">Choose a category to see an example and try a check. Counts include repeated matches on the final check.</p>
+<div id="categories"></div></section>
+<div class="flow"><section class="section-card"><h2>Final risk levels</h2><div id="risk"></div>
+<p class="hint">Low includes informational results. Edits may have changed the initial level.</p></section>
+<section class="section-card" id="detail" tabindex="-1"><h2 id="category"></h2><p id="reason"></p>
+<p class="hint" id="advice"></p><strong>Fictional sample</strong><pre id="example-text"></pre>
+<div class="spread"><button class="primary" id="sample">Check sample locally</button><a href="preferences.html#sensitive" id="settings">What gets checked</a></div>
+<p role="status" id="sample-status"></p></section></div></div>
+<details class="section-card" id="export"><summary>Preview and download counts (CSV)</summary>
+<p>Only totals, category counts, risk bands and reporting period appear in this file. Saved exports remain after clearing activity.</p>
+<pre id="csv"></pre><button id="download" class="primary">Download CSV</button></details>
+</div>
+<details class="section-card reading"><summary>What these counts cover</summary>
+<p>One recorded final choice per reviewed submission. Returning includes closing or copying to edit. Continuing means a handoff to the website. Delivery and prevented disclosures are unknown.</p>
+<p class="hint">Excludes background, manual and Composer checks, automatic passes, unfinished reviews and checks that failed. Rechecks replace the previous result. Offline events are not queued. Up to 5,000 decisions are retained, using local calendar days.</p></details>
+</main></div></body></html>

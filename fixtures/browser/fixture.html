@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Privacy Guardian synthetic form fixture</title>
+<link rel="stylesheet" href="/fixture.css"><script src="/fixture.js" defer></script></head><body class="desk">
+
+<header class="mast">
+  <div class="wrap">
+    <strong><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13v-2a8 8 0 0 1 16 0v6a4 4 0 0 1-4 4h-4"/><rect x="2" y="11" width="5" height="7" rx="2"/><rect x="17" y="11" width="5" height="7" rx="2"/></svg>Support desk</strong>
+    <span class="ribbon">Demo page · fictional data · runs on this computer</span>
+  </div>
+</header>
+<main class="wrap">
+  <div class="trail">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v5a2 2 0 0 0 0 4v5H3v-5a2 2 0 0 0 0-4zM15 5v3m0 3v2m0 3v3"/></svg>
+    Tickets <span aria-hidden="true">/</span> #4821
+    <span class="chip">Open</span>
+    <p id="fixture-state" role="status">No submissions received in this page.</p>
+  </div>
+  <h1>Checkout fails with HTTP 502</h1>
+  <div class="workspace">
+    <aside class="box">
+      <h2>Ticket details</h2>
+      <dl>
+        <dt>Priority</dt><dd><span class="chip urgent">High</span></dd>
+        <dt>Queue</dt><dd>Technical support</dd>
+        <dt>Product</dt><dd>Web checkout</dd>
+        <dt>Channel</dt><dd>Email</dd>
+        <dt>Assigned to</dt><dd>Bora Lee</dd>
+      </dl>
+      <h2>Activity</h2>
+      <ol>
+        <li>Assigned to Bora Lee <time>10:24</time></li>
+        <li>Ticket opened <time>10:18</time></li>
+      </ol>
+    </aside>
+    <article class="box">
+      <div class="avatar" aria-hidden="true">MZ</div>
+      <div>
+        <strong>Mira Zafri</strong> <span class="meta">Customer</span>
+        <time>10:18</time>
+        <p>I tried checking out twice. Both times I got a 502 error after clicking “Place order”. Can you check what happened?</p>
+      </div>
+    </article>
+    <form id="compose" action="/receive" method="post" target="receipt" autocomplete="off">
+      <div class="box composer">
+        <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v8h8M4 20 20 4M10 4h10v10"/></svg>Escalate to engineering</h2>
+        <div class="label-row"><label for="message">Message</label><h2>Textarea form</h2></div>
+        <textarea id="message" name="message" rows="5" required maxlength="10000">Let us meet in the library tomorrow.</textarea>
+        <div class="send-row">
+          <span class="meta">Use fictional text only.</span>
+          <button id="send" type="submit" name="intent" value="send">Send<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 3 18 9-18 9 3-9zM6 12h15"/></svg></button>
+        </div>
+      </div>
+      <div class="testing">
+        <h2>Test controls</h2>
+        <h1>Privacy Guardian — local synthetic fixture</h1>
+<p>Use fictional text only. This fixture sends forms to an in-memory receiver on this machine. It does not save submissions. Enable protection explicitly through the extension first.</p>
+
+        <div class="box">
+          <label for="quantity">Copies (native validation: 1 to 5)</label><input id="quantity" name="quantity" type="number" min="1" max="5" required value="1">
+          <button id="save" type="submit" name="intent" value="save">Send with alternative submitter</button>
+        </div>
+      </div>
+    </form>
+  </div>
+  <div class="tests">
+<fieldset><legend>Synthetic examples</legend>
+<button type="button" data-example="benign">Benign</button>
+<button type="button" data-example="contact">Contact details (moderate)</button>
+<button type="button" data-example="credential">Emoji + credential (high, overlapping rules)</button>
+</fieldset>
+<fieldset><legend>Local destination indicator scenarios</legend>
+<label for="fixture-destination">Receiver for these synthetic forms</label>
+<select id="fixture-destination">
+<option value="same">Same-origin local receiver</option>
+<option value="different">Different-origin local receiver (localhost)</option>
+<option value="unavailable">Unavailable HTTP(S) destination (review only)</option>
+</select>
+<p>These scenarios make no reputation requests. The unavailable destination cannot be submitted by this controlled prototype. Return here after closing the review to change it.</p>
+</fieldset>
+<form id="quick" action="/receive" method="post" target="receipt" autocomplete="off">
+<h2>Single-line form (try Enter)</h2><label for="quick-message">Message</label>
+<input id="quick-message" name="message" type="text" required maxlength="10000" value="A fictional ordinary message.">
+<button id="quick-send" type="submit" name="intent" value="quick">Send quick message</button>
+</form>
+<h2>Local receipt</h2>
+<iframe name="receipt" id="receipt" title="Local form submission receipt" src="/receipt"></iframe>
+<p>Only these two initial forms are covered on this page. Enter in a textarea inserts a newline; Enter in the single-line input submits normally. Try the separate <a href="/adapters.html">controlled chat/prompt adapters</a>. Direct form.submit(), arbitrary AJAX, extra fields, files, live sites, frames and shadow editors remain unsupported.</p>
+  </div>
+</main></body></html>

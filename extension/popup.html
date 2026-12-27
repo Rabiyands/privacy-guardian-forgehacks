@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><link rel="icon" type="image/png" href="icons/brand-32.png"><title>Privacy Guardian</title><script src="ui-theme.js" data-page defer></script><link rel="stylesheet" href="popup.css"><script type="module" src="popup.mjs"></script></head><body>
+<a class="skip" href="#main">Skip to protection</a><main id="main" tabindex="-1"><header><div class="brand"><img class="brand-mark" src="icons/brand-mark.svg" width="22" height="22" alt=""><strong>Privacy Guardian</strong></div><button id="refresh-status" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10a8 8 0 1 0-1 7M20 4v6h-6"/></svg>Refresh</button></header>
+<div class="protection"><h1 class="sr-only">Protection on this device</h1><p id="status" class="notice" role="status" aria-live="polite">Checking protection…</p>
+<section id="popup-recovery" hidden aria-label="Extension connection recovery">
+<button id="reload-extension" type="button">Reload this extension</button>
+<p class="hint">This reloads the installation that opened this popup. Pairing and settings are kept. Keep any unsent text; reload demo tabs afterwards.</p>
+<p id="reload-status" role="status" aria-live="polite"></p>
+<details><summary id="show-popup-diagnostics">Show safe diagnostic details</summary><pre id="diagnostic-data"></pre><p class="hint">You can copy these details for debugging. They contain no pairing credential, scanned text or saved confidential terms.</p></details>
+</section>
+<p id="next-step" role="status"></p>
+<div class="actions">
+  <a class="button primary" id="setup-action" href="onboarding.html" target="_blank" rel="noopener">Setup</a>
+  <button id="enable" type="button">Turn protection on</button>
+  <button id="disable" type="button">Turn protection off</button>
+</div>
+<details><summary>Connection and scan details</summary>
+<dl class="protection-summary"><dt>Local helper</dt><dd id="helper-status">Checking connection…</dd><dt>Protection mode</dt><dd id="mode-status">No completed scan checked yet.</dd></dl></details>
+<p id="mute-status" class="notice" data-tone="warning" hidden></p>
+</div>
+<nav aria-label="Extension pages" class="page-links">
+<a href="composer.html" target="_blank" rel="noopener">Private Composer</a>
+<a href="preferences.html" target="_blank" rel="noopener">Settings</a>
+<a href="inspect.html" target="_blank" rel="noopener">Inspect file</a>
+<a href="preferences.html#sensitive" target="_blank" rel="noopener">What gets checked</a>
+</nav>
+<section class="site-card" aria-labelledby="site-heading"><h2 id="site-heading">This website</h2>
+<p id="site-origin">Checking the active tab…</p><p id="site-status" role="status" aria-live="polite">Site access has not been checked.</p>
+<div class="actions"><button id="allow-site" type="button" hidden>Allow this site</button><button id="activate-site" type="button" hidden>Refresh site access</button><button id="remove-site" type="button" hidden>Remove optional site access</button></div>
+<dl class="capabilities"><dt>Manual check</dt><dd id="manual-capability">Not checked</dd><dt>Send review</dt><dd id="automatic-capability">Not checked</dd></dl>
+
+<details id="page-diagnostics"><summary>Page integration diagnostics</summary>
+<p>Check access, script startup, editor discovery and badge visibility separately. No draft, credential, hostname, path or query is included in the collected report.</p>
+<button id="collect-page-diagnostics" type="button">Collect page diagnostics</button><button id="copy-page-diagnostics" type="button" disabled>Copy diagnostics</button>
+<p id="page-diagnostic-status" role="status" aria-live="polite">Not collected.</p><label for="page-diagnostic-data">Safe diagnostic report</label><textarea id="page-diagnostic-data" rows="8" readonly spellcheck="false"></textarea></details>
+<details><summary>Website access & coverage</summary><p>Only sites you allow receive the badge. Recognising a text box does not prove its Send button is protected. Standard forms have selected automatic coverage. Custom email/chat editors may support manual checking only. Gmail and ChatGPT live compatibility is not established. Attachments, images, PDFs, frames and browser-owned pages are excluded.</p>
+<p>Optional broad access lets the badge appear on HTTP/HTTPS pages. It does not enable protection or inspect whole pages. With protection on, the active supported editor is checked locally after a short typing pause; Send is checked separately.</p><button id="allow-all-sites" type="button">Request access to HTTP/HTTPS websites</button><button id="remove-all-sites" type="button">Remove optional website access</button></details></section>
+<nav aria-label="More tools and help" class="page-links more-links">
+<a href="share.html" target="_blank" rel="noopener">Share securely</a>
+<a href="rules.html" target="_blank" rel="noopener">Protection rules</a>
+<a href="activity.html" target="_blank" rel="noopener">Activity</a>
+<a href="rules.html#test" target="_blank" rel="noopener">Test rules</a>
+<a href="activity.html#insights" target="_blank" rel="noopener">Insights</a>
+<a href="reports.html" target="_blank" rel="noopener">Reports</a>
+<a href="help.html" target="_blank" rel="noopener">Help &amp; demos</a>
+<a id="forms-demo" href="http://127.0.0.1:8765/fixture.html" target="_blank" rel="noopener">Local form demo</a>
+</nav>
+</main></body></html>
